@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "NadoBro"
+version = "1.0.0"
+id = "artifacts/nadobro-site"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24453
+
+[services.development]
+run = "pnpm --filter @workspace/nadobro-site run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nadobro-site", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/nadobro-site/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24453"
+BASE_PATH = "/"

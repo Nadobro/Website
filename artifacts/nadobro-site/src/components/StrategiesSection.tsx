@@ -35,7 +35,7 @@ export function StrategiesSection() {
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
             data-testid="text-strategies-subheadline"
           >
-            Not basic templates — real inventory-aware market making, funding arbitrage, and mirror trading. The kind of strategies that require understanding how markets actually work.
+            Not basic templates — real inventory-aware market making, funding arbitrage, and mirror trading. The kind of strategies that require understanding how markets actually work. You&rsquo;ll find them all under <strong className="text-foreground font-semibold">Strategy Lab</strong> in the bot menu.
           </motion.p>
         </div>
 
@@ -51,7 +51,7 @@ export function StrategiesSection() {
           <div className="border border-border rounded-2xl p-8 md:p-10 lg:p-12 bg-card">
             <div className="flex items-start gap-4 mb-6">
               <div className="shrink-0 w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
-                <span className="text-2xl">📊</span>
+                <span className="text-2xl" aria-hidden="true">📊</span>
               </div>
               <div>
                 <h3 className="font-display text-2xl md:text-3xl mb-2" data-testid="text-strategy-mm-title">
@@ -124,7 +124,7 @@ export function StrategiesSection() {
             data-testid="strategy-delta-neutral"
           >
             <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-              <span className="text-xl">📈</span>
+              <span className="text-xl" aria-hidden="true">📈</span>
             </div>
             <h3 className="font-display text-xl mb-3" data-testid="text-strategy-dn-title">
               Delta Neutral
@@ -146,7 +146,7 @@ export function StrategiesSection() {
             data-testid="strategy-copy-trading"
           >
             <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-              <span className="text-xl">👥</span>
+              <span className="text-xl" aria-hidden="true">👥</span>
             </div>
             <h3 className="font-display text-xl mb-3" data-testid="text-strategy-copy-title">
               Copy Trading
@@ -171,7 +171,7 @@ export function StrategiesSection() {
             data-testid="strategy-volume-bot"
           >
             <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-              <span className="text-xl">🔄</span>
+              <span className="text-xl" aria-hidden="true">🔄</span>
             </div>
             <h3 className="font-display text-xl mb-3" data-testid="text-strategy-vb-title">
               Volume Bot

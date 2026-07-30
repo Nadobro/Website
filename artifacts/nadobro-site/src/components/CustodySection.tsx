@@ -42,7 +42,7 @@ export function CustodySection() {
           <div className="grid md:grid-cols-2 gap-8 mb-8">
             <div>
               <h3 className="font-semibold text-base mb-3 flex items-center gap-2">
-                <span className="text-accent text-lg">✓</span>
+                <span className="text-accent text-lg" aria-hidden="true">✓</span>
                 <span>What 1CT CAN do</span>
               </h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
@@ -55,7 +55,7 @@ export function CustodySection() {
 
             <div>
               <h3 className="font-semibold text-base mb-3 flex items-center gap-2">
-                <span className="text-destructive text-lg">✗</span>
+                <span className="text-destructive text-lg" aria-hidden="true">✗</span>
                 <span>What 1CT CANNOT do</span>
               </h3>
               <ul className="space-y-2 text-sm text-muted-foreground">

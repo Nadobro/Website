@@ -17,7 +17,7 @@ export function VaultSection() {
         >
           <div className="flex items-start gap-4 mb-6">
             <div className="shrink-0 w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
-              <span className="text-2xl">🏦</span>
+              <span className="text-2xl" aria-hidden="true">🏦</span>
             </div>
             <div>
               <h2 className="font-display text-2xl md:text-3xl mb-2" data-testid="text-vault-title">

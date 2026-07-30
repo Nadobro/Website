@@ -1,42 +1,47 @@
 import { motion } from 'framer-motion';
-import { useTheme } from './ThemeProvider';
 
 export function CTASection() {
-  const { theme } = useTheme();
-
   return (
-    <section
-      id="cta"
-      data-testid="cta-section"
-      className="relative py-32"
-    >
-      <div className="max-w-5xl mx-auto px-6">
+    <section className="relative py-32 px-6 border-t border-border" data-testid="section-cta">
+      <div className="max-w-3xl mx-auto text-center">
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className={`${
-            theme === 'dark' ? 'liquid-glass' : 'liquid-glass-light'
-          } rounded-3xl p-12 md:p-16 text-center border-2 border-primary/30`}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-            NadoBro is live.
-            <br />
-            <span className="text-primary">Trade smarter, from anywhere.</span>
+          <h2 className="font-display text-4xl md:text-5xl mb-6" data-testid="text-cta-headline">
+            Start trading from Telegram
           </h2>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-            Join traders already using NadoBro on Nado DEX.
+          <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto" data-testid="text-cta-subheadline">
+            No downloads, no browser windows, no chart clutter. Just open the bot and type your first trade.
           </p>
-          <a
-            href="https://t.me/Nadbro_bot"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glow-button inline-flex px-10 py-5 bg-primary text-primary-foreground rounded-xl font-bold text-lg tracking-wide uppercase border-2 border-primary/50 hover:border-primary transition-all"
-            data-testid="button-launch-telegram-cta"
-          >
-            Launch on Telegram
-          </a>
+          
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="https://t.me/Nadbro_bot"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-foreground text-background text-base font-semibold hover:opacity-90 transition-opacity"
+              data-testid="button-cta-primary"
+            >
+              Open Bot
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M6 8H10M10 8L8 6M10 8L8 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+            
+            <a
+              href="https://nadobro.gitbook.io/docs"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-border bg-card text-foreground text-base font-semibold hover:border-accent/50 transition-colors"
+              data-testid="button-cta-secondary"
+            >
+              Read Docs
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>

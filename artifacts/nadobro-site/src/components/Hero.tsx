@@ -1,104 +1,177 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import mascotImg from '@assets/0_Nadobro_mascot_trans_1785436617914.png';
+import { Play } from 'lucide-react';
+
+const VIDEO_MP4 = `${import.meta.env.BASE_URL}media/nadobro-demo.mp4`;
+const VIDEO_WEBM = `${import.meta.env.BASE_URL}media/nadobro-demo.webm`;
+const VIDEO_POSTER = `${import.meta.env.BASE_URL}media/nadobro-demo-poster.jpg`;
 
 export function Hero() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2,
-      },
-    },
-  };
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [needsTap, setNeedsTap] = useState(false);
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" as const },
-    },
+  // Muted autoplay is allowed by most browsers, but not all: iOS Low Power Mode,
+  // "reduce motion" data-saver modes and some hardened browsers still block it.
+  // Attempt playback explicitly and fall back to a tap affordance so the demo is
+  // never silently stuck on the poster frame.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let cancelled = false;
+
+    const attempt = () => {
+      const promise = video.play();
+      if (promise && typeof promise.catch === 'function') {
+        promise
+          .then(() => {
+            if (!cancelled) setNeedsTap(false);
+          })
+          .catch(() => {
+            if (!cancelled) setNeedsTap(true);
+          });
+      }
+    };
+
+    attempt();
+    video.addEventListener('loadeddata', attempt);
+
+    // Browsers that refuse programmatic autoplay will almost always allow it once
+    // the visitor has interacted with the page at all. Retry on the first gesture
+    // so the demo starts on its own instead of waiting for a deliberate tap.
+    const gestures = ['pointerdown', 'keydown', 'touchstart', 'scroll'] as const;
+    const onGesture = () => {
+      attempt();
+      gestures.forEach((g) => window.removeEventListener(g, onGesture));
+    };
+    gestures.forEach((g) =>
+      window.addEventListener(g, onGesture, { once: true, passive: true }),
+    );
+
+    return () => {
+      cancelled = true;
+      video.removeEventListener('loadeddata', attempt);
+      gestures.forEach((g) => window.removeEventListener(g, onGesture));
+    };
+  }, []);
+
+  const handleManualPlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    void video
+      .play()
+      .then(() => setNeedsTap(false))
+      .catch(() => setNeedsTap(true));
   };
 
   return (
     <section
-      id="hero"
-      data-testid="hero-section"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
+      className="relative flex flex-col items-center px-6 pt-36 pb-24 md:pt-44 md:pb-28 overflow-hidden"
+      data-testid="section-hero"
     >
-      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="space-y-8 z-10"
+      {/* Volumetric glow */}
+      <div className="hero-glow" />
+
+      <div className="relative z-10 max-w-5xl mx-auto text-center">
+        {/* Headline */}
+        <motion.h1
+          className="font-display text-[2.6rem] sm:text-6xl md:text-7xl lg:text-8xl leading-[0.95] mb-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          data-testid="text-hero-headline"
         >
-          <motion.div variants={itemVariants}>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-sm">
-              <span className="w-2 h-2 bg-secondary rounded-full animate-pulse-glow"></span>
-              <span className="text-sm font-mono font-medium text-primary tracking-wide">
-                Live on Nado DEX
-              </span>
-            </div>
-          </motion.div>
+          Trade perpetuals
+          <br />
+          <span className="text-accent">in plain English.</span>
+        </motion.h1>
 
-          <motion.h1
-            variants={itemVariants}
-            className="text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tight"
-          >
-            Trade perps.
-            <br />
-            <span className="text-primary">From Telegram.</span>
-          </motion.h1>
-
-          <motion.p
-            variants={itemVariants}
-            className="text-xl md:text-2xl text-muted-foreground max-w-xl leading-relaxed"
-          >
-            Execute perpetual futures with natural language. NadoBro is your AI trading assistant on Nado DEX (Ink L2).
-          </motion.p>
-
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-wrap gap-4"
-          >
-            <a
-              href="https://t.me/Nadbro_bot"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glow-button px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold text-base tracking-wide uppercase border border-primary/30 hover:border-primary transition-all inline-flex items-center gap-2"
-              data-testid="button-launch-telegram"
-            >
-              Launch on Telegram
-            </a>
-            <a
-              href="https://nadobro.gitbook.io/docs"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-4 bg-transparent border-2 border-border hover:border-primary text-foreground rounded-lg font-semibold text-base tracking-wide uppercase transition-all inline-flex items-center gap-2"
-              data-testid="button-read-docs"
-            >
-              Read Docs
-            </a>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex items-center justify-center"
+        {/* Subheadline */}
+        <motion.p
+          className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
+          data-testid="text-hero-subheadline"
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-secondary/20 blur-3xl"></div>
-          <img
-            src={mascotImg}
-            alt="NadoBro Mascot"
-            className="relative w-full max-w-md lg:max-w-lg animate-float-bob drop-shadow-2xl"
-          />
+          A Telegram bot for Nado DEX perpetual futures. Type a sentence, confirm the
+          preview, and your order hits the book. No charts. No clicks. Just execution.
+        </motion.p>
+
+        {/* CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
+        >
+          <a
+            href="https://t.me/Nadbro_bot"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-foreground text-background text-base font-semibold hover:opacity-90 transition-opacity"
+            data-testid="button-cta-hero"
+          >
+            Open Bot
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
+              <path
+                d="M6 8H10M10 8L8 6M10 8L8 10"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </a>
         </motion.div>
       </div>
+
+      {/* Product video - the centerpiece */}
+      <motion.div
+        className="relative z-10 w-full max-w-6xl mx-auto mt-16 md:mt-20"
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
+        data-testid="container-hero-video"
+      >
+        <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-border/50 bg-card">
+          <video
+            ref={videoRef}
+            poster={VIDEO_POSTER}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label="NadoBro executing a perpetual futures trade from a Telegram message"
+            className="w-full h-auto block"
+            data-testid="video-product-demo"
+          >
+            {/* H.264 first: smaller file, and the only option Safari/iOS accepts.
+                Chromium builds shipped without proprietary codecs skip it and
+                fall through to VP9. */}
+            <source src={VIDEO_MP4} type="video/mp4" />
+            <source src={VIDEO_WEBM} type="video/webm" />
+          </video>
+
+          {needsTap && (
+            <button
+              type="button"
+              onClick={handleManualPlay}
+              className="absolute inset-0 flex items-center justify-center bg-background/20 transition-colors hover:bg-background/10"
+              aria-label="Play the product demo"
+              data-testid="button-play-demo"
+            >
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-foreground text-background shadow-lg">
+                <Play className="h-6 w-6 translate-x-[2px]" fill="currentColor" />
+              </span>
+            </button>
+          )}
+        </div>
+
+        {/* Subtle glow under video */}
+        <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-accent/10 blur-3xl rounded-full" />
+      </motion.div>
     </section>
   );
 }

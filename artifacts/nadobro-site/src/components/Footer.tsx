@@ -1,82 +1,156 @@
-import { SiGithub, SiX } from 'react-icons/si';
-import { Send, FileText } from 'lucide-react';
-import logoFullImg from '@assets/0_nadobro_logo_v2_1785436599418.png';
+import { Logo } from './Logo';
+import { SiGithub, SiX, SiTelegram } from 'react-icons/si';
 
 export function Footer() {
   return (
-    <footer data-testid="footer" className="relative py-16 border-t border-border/50">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-4 gap-12 mb-12">
-          <div className="md:col-span-2">
-            <img src={logoFullImg} alt="NadoBro" className="h-10 w-auto mb-4" />
-            <p className="text-muted-foreground text-lg font-mono">
-              Perpetual trading. In your pocket.
+    <footer className="relative border-t border-border px-6 py-16" data-testid="footer">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-between gap-12">
+          {/* Brand */}
+          <div className="max-w-sm">
+            <Logo className="mb-4" />
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              A Telegram-native trading bot for Nado DEX perpetual futures. Trade from anywhere, anytime — no browser required.
             </p>
           </div>
 
-          <div>
-            <h3 className="font-bold text-sm uppercase tracking-wider mb-4">Product</h3>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="https://t.me/Nadbro_bot"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-2"
-                  data-testid="footer-link-telegram"
-                >
-                  <Send className="w-4 h-4" />
-                  Telegram
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://nadobro.gitbook.io/docs"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-2"
-                  data-testid="footer-link-docs"
-                >
-                  <FileText className="w-4 h-4" />
-                  Docs
-                </a>
-              </li>
-            </ul>
-          </div>
+          {/* Links */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <div>
+              <h3 className="font-semibold text-sm mb-3" data-testid="text-footer-product-heading">Product</h3>
+              <ul className="space-y-2">
+                <li>
+                  <a 
+                    href="https://t.me/Nadbro_bot" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid="link-footer-bot"
+                  >
+                    Open Bot
+                  </a>
+                </li>
+                <li>
+                  <a 
+                    href="https://nadobro.gitbook.io/docs" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid="link-footer-docs"
+                  >
+                    Docs
+                  </a>
+                </li>
+                <li>
+                  <a 
+                    href="https://app.nado.xyz" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid="link-footer-nado"
+                  >
+                    Nado DEX
+                  </a>
+                </li>
+              </ul>
+            </div>
 
-          <div>
-            <h3 className="font-bold text-sm uppercase tracking-wider mb-4">Community</h3>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="https://x.com/Nadobro_"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-2"
-                  data-testid="footer-link-twitter"
-                >
-                  <SiX className="w-4 h-4" />
-                  Twitter
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/jayblitz/Nadobro_bot"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-2"
-                  data-testid="footer-link-github"
-                >
-                  <SiGithub className="w-4 h-4" />
-                  GitHub
-                </a>
-              </li>
-            </ul>
+            <div>
+              <h3 className="font-semibold text-sm mb-3" data-testid="text-footer-resources-heading">Resources</h3>
+              <ul className="space-y-2">
+                <li>
+                  <a 
+                    href="https://github.com/jayblitz/Nadobro_bot" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid="link-footer-github"
+                  >
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a 
+                    href="https://nadobro.gitbook.io/docs" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid="link-footer-guides"
+                  >
+                    Guides
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-sm mb-3" data-testid="text-footer-community-heading">Community</h3>
+              <ul className="space-y-2">
+                <li>
+                  <a 
+                    href="https://x.com/Nadobro_" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid="link-footer-twitter"
+                  >
+                    Twitter
+                  </a>
+                </li>
+                <li>
+                  <a 
+                    href="https://t.me/Nadbro_bot" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid="link-footer-telegram"
+                  >
+                    Telegram
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-border/50 text-center text-sm text-muted-foreground font-mono">
-          © {new Date().getFullYear()} NadoBro. Built for traders who think in commands.
+        {/* Bottom row */}
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mt-12 pt-8 border-t border-border">
+          <p className="text-sm text-muted-foreground" data-testid="text-footer-copyright">
+            © 2024 NadoBro. Non-custodial trading interface.
+          </p>
+          
+          <div className="flex items-center gap-4">
+            <a 
+              href="https://github.com/jayblitz/Nadobro_bot" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              aria-label="GitHub"
+              data-testid="icon-footer-github"
+            >
+              <SiGithub className="w-5 h-5" />
+            </a>
+            <a 
+              href="https://x.com/Nadobro_" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              aria-label="Twitter"
+              data-testid="icon-footer-twitter"
+            >
+              <SiX className="w-5 h-5" />
+            </a>
+            <a 
+              href="https://t.me/Nadbro_bot" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              aria-label="Telegram"
+              data-testid="icon-footer-telegram"
+            >
+              <SiTelegram className="w-5 h-5" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

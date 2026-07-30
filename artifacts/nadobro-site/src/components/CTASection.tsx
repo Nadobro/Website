@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 export function CTASection() {
   return (
-    <section className="relative py-32 px-6 border-t border-border" data-testid="section-cta">
+    <section className="relative py-32 md:py-40 px-6 border-t border-border" data-testid="section-cta">
       <div className="max-w-3xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -10,11 +10,11 @@ export function CTASection() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <h2 className="font-display text-4xl md:text-5xl mb-6" data-testid="text-cta-headline">
-            Start trading from Telegram
+          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl mb-6" data-testid="text-cta-headline">
+            Your trading bro for life
           </h2>
           <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto" data-testid="text-cta-subheadline">
-            No downloads, no browser windows, no chart clutter. Just open the bot and type your first trade.
+            Built on Nado, powered by InkOnchain. No downloads, no browser windows — just open the bot and start trading.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

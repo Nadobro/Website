@@ -1,77 +1,91 @@
 import { motion } from 'framer-motion';
-import { Terminal, BarChart3, Bell, Users, FlaskConical, Vault } from 'lucide-react';
 
+/**
+ * Core features — using the EXACT emojis and copy the owner specified.
+ * The owner explicitly asked for the doc emojis — this is the one place
+ * in this project where emojis are REQUIRED.
+ */
 const features = [
   {
-    icon: Terminal,
-    title: 'Trade Console',
-    description: 'Natural-language order entry. Type a sentence, get a signed preview, confirm to execute.',
+    emoji: '⌨️',
+    title: 'Text-to-Trade',
+    description: 'Type trades in natural language. "long 0.5 BTC 10x" — that\'s it. No complex interfaces.',
   },
   {
-    icon: BarChart3,
-    title: 'Portfolio Deck',
-    description: 'Live position tracking with real-time PnL, margin health, and liquidation prices.',
+    emoji: '🤖',
+    title: 'AI Agent (Bro Chat)',
+    description: 'Powered by Grok & OpenAI. Live prices, sentiment analysis, Fear & Greed Index, and X search for alpha.',
   },
   {
-    icon: Bell,
-    title: 'Alert Engine',
-    description: 'Price and deposit alerts delivered directly in Telegram. Set thresholds, get notified.',
+    emoji: '📊',
+    title: 'Market Making Strategies',
+    description: 'Four maker modes on Nado perps (GRID, Reverse GRID, Dynamic GRID, Mid Mode) with native venue minimums and a Tiny Budget Preset.',
   },
   {
-    icon: Users,
-    title: 'Refer Friends',
-    description: 'Share your referral link and earn. Track your network growth and rewards in-bot.',
+    emoji: '📈',
+    title: 'Automated Strategies',
+    description: 'Volume Bot, Copy Trading and Delta Neutral, all live.',
   },
   {
-    icon: FlaskConical,
-    title: 'Strategy Lab',
-    description: 'Paper-trading mode for testing strategies before risking capital. Full feature parity.',
+    emoji: '🏦',
+    title: 'Nado Vault (NLP)',
+    description: 'One-tap deposit/withdraw into Nado\'s market-making LP vault. Get notified when a deposit slot opens.',
   },
   {
-    icon: Vault,
-    title: 'Nado Vault',
-    description: 'Non-custodial architecture. Your keys, your funds. The bot signs, you approve.',
+    emoji: '🔄',
+    title: 'Dual Mode',
+    description: 'Switch between Testnet and Mainnet instantly. Test strategies risk-free before going live.',
+  },
+  {
+    emoji: '🏆',
+    title: 'Points Tracker',
+    description: 'Track your Nado Season 1 points, volume, and cost-per-point efficiency in real time.',
+  },
+  {
+    emoji: '🔐',
+    title: 'Self-Custody',
+    description: 'Linked Signer (1CT) means your keys never leave your device. You stay in control.',
   },
 ];
 
 export function FeaturesGrid() {
   return (
-    <section className="relative py-32 px-6 border-t border-border" data-testid="section-features">
+    <section className="relative py-24 md:py-32 px-6 border-t border-border" data-testid="section-features">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="font-display text-4xl md:text-5xl mb-4" data-testid="text-features-headline">
-            Built for traders who live in Telegram
+          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl mb-4" data-testid="text-features-headline">
+            Everything a trader needs
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-features-subheadline">
-            Every capability you need to manage positions, track PnL, set alerts, and test strategies — inside the chat interface you already use.
+            From natural-language execution to institutional-grade market making — all inside Telegram.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature, i) => {
-            const Icon = feature.icon;
-            return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
-                className="border border-border rounded-xl p-6 bg-card hover:border-accent/50 transition-colors"
-                data-testid={`card-feature-${i}`}
-              >
-                <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5 text-accent" />
-                </div>
-                <h3 className="font-semibold text-lg mb-2" data-testid={`text-feature-title-${i}`}>
-                  {feature.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed" data-testid={`text-feature-description-${i}`}>
-                  {feature.description}
-                </p>
-              </motion.div>
-            );
-          })}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {features.map((feature, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.5, delay: i * 0.05, ease: "easeOut" }}
+              className="border border-border rounded-xl p-6 bg-card hover:border-accent/50 transition-colors"
+              data-testid={`card-feature-${i}`}
+            >
+              {/* Decorative: the title beneath carries the meaning, so keep the
+                  glyph out of the accessibility tree rather than having a screen
+                  reader announce "bar chart" before every card. */}
+              <div className="text-3xl mb-3" aria-hidden="true" data-testid={`emoji-feature-${i}`}>
+                {feature.emoji}
+              </div>
+              <h3 className="font-semibold text-base mb-2" data-testid={`text-feature-title-${i}`}>
+                {feature.title}
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed" data-testid={`text-feature-description-${i}`}>
+                {feature.description}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

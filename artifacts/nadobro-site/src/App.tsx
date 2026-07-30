@@ -3,8 +3,11 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { SyntaxSection } from './components/SyntaxSection';
 import { FeaturesGrid } from './components/FeaturesGrid';
+import { StrategiesSection } from './components/StrategiesSection';
+import { VaultSection } from './components/VaultSection';
+import { CustodySection } from './components/CustodySection';
+import { MarketsSection } from './components/MarketsSection';
 import { SpecsSection } from './components/SpecsSection';
-import { HowItWorksSection } from './components/HowItWorksSection';
 import { CTASection } from './components/CTASection';
 import { Footer } from './components/Footer';
 
@@ -17,8 +20,11 @@ function App() {
           <Hero />
           <SyntaxSection />
           <FeaturesGrid />
+          <StrategiesSection />
+          <VaultSection />
+          <CustodySection />
+          <MarketsSection />
           <SpecsSection />
-          <HowItWorksSection />
           <CTASection />
         </main>
         <Footer />

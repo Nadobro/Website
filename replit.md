@@ -1,44 +1,66 @@
-# [Project name]
+# NadoBro
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Marketing site (and mobile shell) for **NadoBro** — a Telegram-native trading terminal for perpetual futures on Nado DEX, a CLOB perp venue on Ink L2.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/nadobro-site run dev` — the marketing site
+- `pnpm --filter @workspace/nadobro-mobile run dev` — the Expo mobile app
+- `pnpm --filter @workspace/api-server run dev` — API server (port 5000)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+
+Restart a workflow after changing code, packages, or run commands. Only the main agent can restart workflows.
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Site: React + Vite, Tailwind v4, Framer Motion, shadcn/ui
+- API: Express 5; DB: PostgreSQL + Drizzle; Validation: Zod (`zod/v4`)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/nadobro-site/` — the marketing site. Sections are one component each in `src/components/`, composed in `src/App.tsx`.
+- `artifacts/nadobro-site/src/index.css` — the single source of truth for theme tokens (light + dark). The Google Fonts `@import` **must** stay the first line of this file.
+- `artifacts/nadobro-site/src/assets/` — imported images (logo). Vite rewrites these URLs for the artifact base path automatically.
+- `artifacts/nadobro-site/public/media/` — the demo video and poster. These are **not** import-rewritten.
+
+## Product facts — source of truth
+
+Product claims on the site come from the official docs at <https://nadobro.gitbook.io/docs> (each page is also available as Markdown by appending `.md`, and `llms.txt` is the full index), cross-checked against the bot repo at <https://github.com/jayblitz/Nadobro_bot>.
+
+**Do not invent, extrapolate, or round any product fact** — no numbers, fees, limits, capabilities, or product names that aren't in those two sources. This site describes a financial product.
+
+Facts the docs get wrong or ambiguous, resolved by the owner:
+
+- **Leverage** — up to 50x on BTC and ETH; every other asset has its own cap (SOL 40x, HYPE 10x). The docs contradict themselves here (Placing Trades says 50x, the FAQ says 40x). Never state a blanket "50x" for all assets.
+- **Nado Vault ≠ custody.** The Vault is NLP, the Nado Liquidity Provider vault. Self-custody is a separate feature called Linked Signer (1CT). An earlier version of the site conflated the two.
+
+Not live — must not appear on the site:
+
+- **Bro Mode** (AI autonomous trading) — not available.
+- **Referral rewards / commissions** — referral codes exist but pay nothing, so referrals stay off the site entirely.
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
+- The hero video ships as **both** MP4 (H.264) and WebM (VP9), MP4 first. Safari/iOS only accepts H.264; the Playwright test browser is a Chromium build with no H.264 decoder, so without the WebM the video is permanently unverifiable in automated tests.
+- The video has an explicit `play()` call with a tap-to-play fallback and a one-shot retry on first gesture. Muted autoplay is blocked outright in iOS Low Power Mode; without this the hero silently sits on a poster frame.
+- Theme is light/dark via a class on the root, toggled in `ThemeProvider`. Every section must be legible in both.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Product facts must be verified against the docs and repo before going on the page. Ask rather than assume.
+- The features list uses the **emojis from the docs** (⌨️ 🤖 📊 📈 🏦 🔄 🏆 🔐). This is a deliberate exception to the usual "no emojis in UI" rule.
+- The brand mark is the supplied **NB monogram** (`src/assets/nadobro-mark.png`, background already removed) paired with "NadoBro" typeset in the site's own display face — not a redrawn or generated logo.
+- The strategies (market making, delta neutral, copy trading, volume bot) are the differentiator and should always get the most prominent treatment on the page.
+- The owner can supply real product screenshots on request.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Files in `public/` must be referenced as `` `${import.meta.env.BASE_URL}media/...` ``, and paths in `index.html` must be relative (`favicon.svg`, not `/favicon.svg`). A leading slash escapes the artifact base path and 404s in the preview.
+- Framer Motion: inside a typed `Variants` object, `ease` must be a named string (`'easeOut'`); a cubic-bezier number array fails the typecheck. `AnimatePresence mode="wait"` needs exactly one child.
+- `pnpm exec tsc --noEmit` reports pre-existing React 19 type-duplication errors in `src/components/ui/**` (shadcn). Filter those out: `npx tsc --noEmit 2>&1 | grep -E "^src/" | grep -v "^src/components/ui/"` should be empty.
+- Screenshotting immediately after scrolling catches `whileInView` reveals mid-fade and looks like a contrast bug. Wait ~2.5s and measure computed opacity before believing it.
 
 ## Pointers
 

@@ -73,7 +73,7 @@ export function Hero() {
       <div className="hero-glow" />
 
       <div className="relative z-10 max-w-5xl mx-auto text-center">
-        {/* Headline */}
+        {/* Headline — owner's exact copy */}
         <motion.h1
           className="font-display text-[2.6rem] sm:text-6xl md:text-7xl lg:text-8xl leading-[0.95] mb-6"
           initial={{ opacity: 0, y: 20 }}
@@ -81,9 +81,9 @@ export function Hero() {
           transition={{ duration: 0.6, ease: 'easeOut' }}
           data-testid="text-hero-headline"
         >
-          Trade perpetuals
+          Trading doesn't have to be
           <br />
-          <span className="text-accent">in plain English.</span>
+          <span className="text-accent">complicated.</span>
         </motion.h1>
 
         {/* Subheadline */}
@@ -94,8 +94,7 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
           data-testid="text-hero-subheadline"
         >
-          A Telegram bot for Nado DEX perpetual futures. Type a sentence, confirm the
-          preview, and your order hits the book. No charts. No clicks. Just execution.
+          A Telegram-native trading terminal for perpetual futures on Nado DEX. Market making, delta neutral, copy trading, and an AI analyst — all in your chat.
         </motion.p>
 
         {/* CTA */}
@@ -168,6 +167,17 @@ export function Hero() {
             </button>
           )}
         </div>
+
+        {/* Caption — owner's exact copy */}
+        <motion.p
+          className="text-center text-sm text-muted-foreground mt-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.8, ease: 'easeOut' }}
+          data-testid="text-video-caption"
+        >
+          Trade perps as easily as sending a message.
+        </motion.p>
 
         {/* Subtle glow under video */}
         <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-accent/10 blur-3xl rounded-full" />

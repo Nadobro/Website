@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
 
-    <title>NadoBro — Trade perpetuals in plain English</title>
+    <title>NadoBro — A trading desk that lives in Telegram</title>
     <meta
       name="description"
-      content="A Telegram bot for Nado DEX perpetual futures on Ink L2. Type a sentence, confirm the preview, and your order hits the book. Non-custodial, up to 50x leverage."
+      content="Telegram-native perpetual futures on Nado DEX (Ink L2). Text-to-trade in plain English, four market-making modes, delta neutral funding harvest, copy trading, and one-tap Nado Vault access. Self-custody via Linked Signer."
     />
     <meta name="robots" content="index, follow" />
 
     <meta property="og:site_name" content="NadoBro" />
-    <meta property="og:title" content="NadoBro — Trade perpetuals in plain English" />
+    <meta property="og:title" content="NadoBro — A trading desk that lives in Telegram" />
     <meta
       property="og:description"
-      content="A Telegram bot for Nado DEX perpetual futures on Ink L2. Type a sentence, confirm the preview, and your order hits the book. Non-custodial, up to 50x leverage."
+      content="Telegram-native perpetual futures on Nado DEX (Ink L2). Text-to-trade, market making, delta neutral, copy trading, and one-tap Nado Vault access. Self-custody via Linked Signer."
     />
     <meta property="og:type" content="website" />
     <!-- Relative so it resolves correctly under the artifact base path and in
@@ -26,14 +26,17 @@
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@Nadobro_" />
-    <meta name="twitter:title" content="NadoBro — Trade perpetuals in plain English" />
+    <meta name="twitter:title" content="NadoBro — A trading desk that lives in Telegram" />
     <meta
       name="twitter:description"
-      content="A Telegram bot for Nado DEX perpetual futures on Ink L2. Type a sentence, confirm the preview, and your order hits the book."
+      content="Telegram-native perpetual futures on Nado DEX (Ink L2). Text-to-trade, market making, delta neutral, copy trading, and one-tap Nado Vault access."
     />
     <meta name="twitter:image" content="media/nadobro-demo-poster.jpg" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Relative, not root-relative: a leading slash escapes the artifact's
+         base path and 404s in the workspace preview. -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

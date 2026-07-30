@@ -9,8 +9,11 @@ export function Footer() {
           {/* Brand */}
           <div className="max-w-sm">
             <Logo className="mb-4" />
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              A Telegram-native trading bot for Nado DEX perpetual futures. Trade from anywhere, anytime — no browser required.
+            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+              A Telegram-native trading terminal for perpetual futures on Nado DEX. Market making, delta neutral, copy trading, and an AI analyst — all in your chat.
+            </p>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Built on Nado, powered by InkOnchain.
             </p>
           </div>
 
@@ -116,7 +119,7 @@ export function Footer() {
         {/* Bottom row */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mt-12 pt-8 border-t border-border">
           <p className="text-sm text-muted-foreground" data-testid="text-footer-copyright">
-            © 2024 NadoBro. Non-custodial trading interface.
+            © 2024 NadoBro. Self-custody trading interface.
           </p>
           
           <div className="flex items-center gap-4">
@@ -151,6 +154,13 @@ export function Footer() {
               <SiTelegram className="w-5 h-5" />
             </a>
           </div>
+        </div>
+
+        {/* Risk disclaimer — required for a financial product */}
+        <div className="mt-8 pt-6 border-t border-border">
+          <p className="text-xs text-muted-foreground text-center leading-relaxed" data-testid="text-footer-disclaimer">
+            Past results don't guarantee profits. Trading is risky and you may lose your funds. NadoBro is not liable for any loss of funds.
+          </p>
         </div>
       </div>
     </footer>

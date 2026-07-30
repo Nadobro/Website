@@ -1,7 +1,30 @@
 ---
 name: Media in web artifacts
-description: Asset URL rules under an artifact base path, and the H.264 decode gap that makes hero videos look broken to the testing agent.
+description: Asset URL rules under an artifact base path, the H.264 decode gap that makes hero videos look broken to the testing agent, and how to edit raster assets when there is no Python.
 ---
+
+## There is no Python for image work; use ImageMagick
+
+`python3` is **not on PATH** in this container, so PIL/Pillow is unavailable. Reach
+for `magick` (ImageMagick 7) or `ffmpeg`, both of which are installed. Node is also
+available if you only need to read image headers.
+
+**How to apply:**
+
+- Redact a region in place, keeping the surrounding art intact, by cloning the
+  region, blurring it, and flattening it back at the same offset:
+  `magick in.jpg \( +clone -crop WxH+X+Y +repage -blur 0x18 -repage +X+Y \) -flatten out.jpg`
+  A strong blur reads as a deliberate redaction; a hard black box usually looks
+  like a mistake on a dark, glowy background.
+- To find the crop offsets, crop the suspected region and upscale it, then look at
+  it. Guessing coordinates from a full-page screenshot is unreliable because the
+  viewer rescales the image before you see it — convert through the ratio twice
+  (page render → natural size) or you will be off by a large factor.
+- Screenshots of dark UI compress dramatically with `-colors 128`, roughly a 70%
+  PNG size cut with no visible loss on flat panels and small text. Do this before
+  reaching for JPEG, which puts artifacts around fine UI type.
+- Re-encoding a photographic JPEG with `-sampling-factor 4:4:4` can make the file
+  *bigger* than the original. Use `4:2:0` unless there is saturated fine text.
 
 ## Asset URLs must go through `import.meta.env.BASE_URL`
 

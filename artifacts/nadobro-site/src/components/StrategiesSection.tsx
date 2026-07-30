@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import mmShareCard from '../assets/mm-share-card.jpeg';
 import dnSpreads from '../assets/dn-spreads.png';
 import copyTraderCard from '../assets/copy-trader-card.jpeg';
+import volumeBotCard from '../assets/volume-bot-card.jpeg';
 
 /**
  * The strategies section — "treated special" per the owner's request.
@@ -231,33 +232,49 @@ export function StrategiesSection() {
           </div>
         </motion.div>
 
-        {/* Volume Bot: the one utility strategy, deliberately kept compact */}
+        {/* Volume Bot: same two-column treatment as Copy Trading now that there is a real card for it */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-          className="border border-border rounded-2xl p-8 md:p-10 bg-card"
+          transition={{ duration: 0.7, ease: "easeOut" }}
           data-testid="strategy-volume-bot"
         >
-          <div className="flex flex-col md:flex-row md:items-start gap-6 md:gap-10">
-            <div className="flex items-start gap-4 md:w-56 shrink-0">
-              <div className="shrink-0 w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
-                <span className="text-2xl" aria-hidden="true">🔄</span>
+          <div className="border border-border rounded-2xl p-8 md:p-10 lg:p-12 bg-card">
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+              <div>
+                <div className="flex items-start gap-4 mb-5">
+                  <div className="shrink-0 w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
+                    <span className="text-2xl" aria-hidden="true">🔄</span>
+                  </div>
+                  <h3 className="font-display text-2xl md:text-3xl pt-1" data-testid="text-strategy-vb-title">
+                    Volume Bot
+                  </h3>
+                </div>
+                <p className="text-base text-muted-foreground leading-relaxed mb-5" data-testid="text-strategy-vb-description">
+                  An automated maker-volume strategy that rotates a fixed USDT0 amount through a single Nado spot product on a buy → wait → sell loop. Every order is posted post_only, so you only ever pay or earn the maker fee.
+                </p>
+                <div className="space-y-1.5 text-xs text-muted-foreground font-mono">
+                  <p>• 1× (spot only)</p>
+                  <p>• Default hold: 60 seconds</p>
+                  <p>• Stops at target volume or stop-loss</p>
+                </div>
               </div>
-              <h3 className="font-display text-2xl pt-1" data-testid="text-strategy-vb-title">
-                Volume Bot
-              </h3>
-            </div>
-            <div className="flex-1">
-              <p className="text-base text-muted-foreground leading-relaxed mb-4" data-testid="text-strategy-vb-description">
-                An automated maker-volume strategy that rotates a fixed USDT0 amount through a single Nado spot product on a buy → wait → sell loop. Every order is posted post_only, so you only ever pay or earn the maker fee.
-              </p>
-              <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-muted-foreground font-mono">
-                <span>• 1× (spot only)</span>
-                <span>• Default hold: 60 seconds</span>
-                <span>• Stops at target volume or stop-loss</span>
-              </div>
+
+              <figure data-testid="figure-volume-bot-card">
+                <img
+                  src={volumeBotCard}
+                  alt="A NadoBro share card for a KBTC Volume Bot run, showing 102.37 dollars of volume on Nado, 4 cents in net fees and PnL of zero. A referral code in the corner is blurred out."
+                  width={1400}
+                  height={788}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full rounded-xl border border-border"
+                />
+                <figcaption className="mt-3 text-xs text-muted-foreground">
+                  $102.37 of maker volume for four cents in fees. PnL is not what this one is for. The volume is.
+                </figcaption>
+              </figure>
             </div>
           </div>
         </motion.div>

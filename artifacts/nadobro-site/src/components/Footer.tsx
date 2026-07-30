@@ -10,7 +10,7 @@ export function Footer() {
           <div className="max-w-sm">
             <Logo className="mb-4" />
             <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-              A Telegram-native trading terminal for perpetual futures on Nado DEX. Market making, delta neutral, copy trading, and an AI analyst — all in your chat.
+              Trade perpetual futures on Nado without ever leaving Telegram. Market making, delta neutral, copy trading and an AI analyst, all in the same chat.
             </p>
             <p className="text-xs text-muted-foreground leading-relaxed">
               Built on Nado, powered by InkOnchain.

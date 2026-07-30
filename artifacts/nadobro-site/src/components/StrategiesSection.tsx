@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import mmShareCard from '../assets/mm-share-card.jpeg';
 
 /**
  * The strategies section — "treated special" per the owner's request.
@@ -35,7 +36,7 @@ export function StrategiesSection() {
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
             data-testid="text-strategies-subheadline"
           >
-            Not basic templates — real inventory-aware market making, funding arbitrage, and mirror trading. The kind of strategies that require understanding how markets actually work. You&rsquo;ll find them all under <strong className="text-foreground font-semibold">Strategy Lab</strong> in the bot menu.
+            These aren&rsquo;t starter templates. Real market making that watches your inventory, funding arbitrage, and mirror trading. The kind of thing you&rsquo;d normally need a desk to run. You&rsquo;ll find them all under <strong className="text-foreground font-semibold">Strategy Lab</strong> in the bot menu.
           </motion.p>
         </div>
 
@@ -58,14 +59,14 @@ export function StrategiesSection() {
                   Market Making
                 </h3>
                 <p className="text-base text-muted-foreground leading-relaxed" data-testid="text-strategy-mm-description">
-                  A Nado-native, inventory-aware maker engine that quotes continuously on Nado perps to capture the maker rebate and the spread. One strategy, four modes, sharing the same risk preflight, fee model and live dashboards.
+                  A maker engine built for Nado that quotes continuously on perps to earn the maker rebate and the spread, while keeping track of the inventory it builds up. One strategy with four modes, all sharing the same risk checks, fee model and live dashboards.
                 </p>
               </div>
             </div>
 
             <div className="mb-6 p-5 rounded-xl bg-muted/30 border border-border/50">
               <p className="text-sm font-mono text-foreground leading-relaxed" data-testid="text-strategy-mm-economics">
-                On Nado, takers pay <strong className="text-accent">1.5 bp</strong> and makers earn up to <strong className="text-accent">−0.8 bp</strong> — a fee differential of <strong className="text-accent">2.3 bp</strong> per round-turn in a maker&rsquo;s favour. What you actually realise depends on fills, spread and inventory.
+                On Nado, takers pay <strong className="text-accent">1.5 bp</strong> and makers earn up to <strong className="text-accent">−0.8 bp</strong>. That leaves a <strong className="text-accent">2.3 bp</strong> fee gap per round-turn working in a maker&rsquo;s favor. What you actually keep comes down to fills, spread and inventory.
               </p>
             </div>
 
@@ -106,6 +107,21 @@ export function StrategiesSection() {
                 </p>
               </div>
             </div>
+
+            <figure className="mt-8" data-testid="figure-mm-share-card">
+              <img
+                src={mmShareCard}
+                alt="A NadoBro share card for BTC:PERP-USDC running the RGrid strategy, showing 5,316.30 dollars of volume on Nado, 1.37 dollars in net fees and 6.45 dollars of PnL."
+                width={1024}
+                height={576}
+                loading="lazy"
+                decoding="async"
+                className="w-full rounded-xl border border-border"
+              />
+              <figcaption className="mt-3 text-xs text-muted-foreground">
+                A real run, straight from the bot. Every strategy closes out with a share card like this one.
+              </figcaption>
+            </figure>
 
             <p className="mt-6 text-xs text-muted-foreground" data-testid="text-strategy-mm-risk">
               Stops are denominated in margin (notional / leverage), not raw notional, and your actual max-loss number is shown on the pre-trade card before you start.

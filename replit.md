@@ -53,7 +53,9 @@ Not live — must not appear on the site:
 - The features list uses the **emojis from the docs** (⌨️ 🤖 📊 📈 🏦 🔄 🏆 🔐). This is a deliberate exception to the usual "no emojis in UI" rule.
 - The brand mark is the supplied **NB monogram** (`src/assets/nadobro-mark.png`, background already removed) paired with "NadoBro" typeset in the site's own display face — not a redrawn or generated logo.
 - The strategies (market making, delta neutral, copy trading, volume bot) are the differentiator and should always get the most prominent treatment on the page.
-- The owner can supply real product screenshots on request.
+- The owner can supply real product screenshots on request. Ask for them **one at a time** so they don't get mixed up.
+- **No em dashes** anywhere in user-facing copy. Use a period, comma, colon or parentheses instead.
+- Keep the writing plain and human. Avoid stacked jargon ("Nado-native, inventory-aware maker engine") and marketing-deck phrasing ("institutional-grade", "natural-language execution"). Say what the thing does the way a person would say it out loud.
 
 ## Gotchas
 

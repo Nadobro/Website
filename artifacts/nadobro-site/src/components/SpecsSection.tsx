@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
  * BTC and ETH support 50x, but other assets have per-asset caps.
  */
 const specs = [
-  { label: 'Venue', value: 'Nado DEX — CLOB on Ink L2' },
+  { label: 'Venue', value: 'Nado DEX (CLOB on Ink L2)' },
   { label: 'Instruments', value: 'Perpetual futures and spot' },
   { label: 'Leverage', value: 'Up to 50x on BTC/ETH; per-asset caps elsewhere' },
   { label: 'Settlement', value: 'USDT0' },

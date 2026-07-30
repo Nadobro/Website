@@ -21,7 +21,7 @@ export function VaultSection() {
             </div>
             <div>
               <h2 className="font-display text-2xl md:text-3xl mb-2" data-testid="text-vault-title">
-                Nado Vault (NLP) — One-tap liquidity
+                Nado Vault (NLP): one-tap liquidity
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed" data-testid="text-vault-description">
                 NadoBro's in-Telegram surface for NLP, the Nado Liquidity Provider vault. Deposit USDT0, receive NLP tokens representing a proportional claim on Nado's market-making sub-vaults, and earn a share of the venue's institutional MM yield plus points.
@@ -44,9 +44,9 @@ export function VaultSection() {
             <div className="p-5 rounded-xl bg-muted/30 border border-border/50">
               <h3 className="font-semibold text-sm mb-2 text-foreground">What you do</h3>
               <ul className="space-y-1.5 text-sm text-muted-foreground">
-                <li>• <strong>Deposit</strong> — mint NLP tokens</li>
-                <li>• <strong>Withdraw</strong> — burn NLP, reclaim USDT0</li>
-                <li>• <strong>Refresh</strong> — update NAV and cap data</li>
+                <li>• <strong>Deposit</strong> to mint NLP tokens</li>
+                <li>• <strong>Withdraw</strong> to burn NLP and reclaim USDT0</li>
+                <li>• <strong>Refresh</strong> to update NAV and cap data</li>
                 <li>• Get notified when a deposit slot opens</li>
               </ul>
             </div>

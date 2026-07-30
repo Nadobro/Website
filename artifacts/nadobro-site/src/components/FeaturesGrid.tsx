@@ -9,7 +9,7 @@ const features = [
   {
     emoji: '⌨️',
     title: 'Text-to-Trade',
-    description: 'Type trades in natural language. "long 0.5 BTC 10x" — that\'s it. No complex interfaces.',
+    description: 'Just type what you want. "long 0.5 BTC 10x" and you\'re done. No forms, no menus to learn.',
   },
   {
     emoji: '🤖',
@@ -57,7 +57,7 @@ export function FeaturesGrid() {
             Everything a trader needs
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-features-subheadline">
-            From natural-language execution to institutional-grade market making — all inside Telegram.
+            From typing out a single trade to running a full market-making desk, all inside Telegram.
           </p>
         </div>
 

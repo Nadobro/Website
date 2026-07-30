@@ -94,7 +94,7 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
           data-testid="text-hero-subheadline"
         >
-          A Telegram-native trading terminal for perpetual futures on Nado DEX. Market making, delta neutral, copy trading, and an AI analyst — all in your chat.
+          Trade perpetual futures on Nado without ever leaving Telegram. Market making, delta neutral, copy trading and an AI analyst, all in the same chat.
         </motion.p>
 
         {/* CTA */}

@@ -26,6 +26,23 @@ available if you only need to read image headers.
 - Re-encoding a photographic JPEG with `-sampling-factor 4:4:4` can make the file
   *bigger* than the original. Use `4:2:0` unless there is saturated fine text.
 
+## Screen user-supplied screenshots for private data before shipping them
+
+When someone hands over a real app screenshot to use as proof on a public page,
+read every line of it before wiring it in. Real ones routinely carry account
+balances, wallet or referral codes, and unflattering figures the sender did not
+think about.
+
+**Why:** the sender is looking at the feature they want shown, not at the rest of
+the frame. Publishing their balance is not recoverable once the page is live.
+
+**How to apply:** name what you found, propose blurring it, and let them decide
+rather than silently altering the image. Redacting private data is expected;
+editing *displayed values* (prices, tickers, PnL) is doctoring evidence, so never
+do that without an explicit instruction. Also mention rendering bugs you spot in
+their generated cards — overlapping text in an auto-generated share card is their
+bug to fix upstream, not something to paper over.
+
 ## Asset URLs must go through `import.meta.env.BASE_URL`
 
 Static assets referenced from app code must be built as

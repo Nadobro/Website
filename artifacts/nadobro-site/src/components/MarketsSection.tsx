@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Ticker } from './Ticker';
 
 /**
  * Markets — crypto, FX, commodities, tokenized equities.
@@ -25,7 +26,7 @@ export function MarketsSection() {
   ];
 
   return (
-    <section className="relative py-24 md:py-32 px-6 border-t border-border" data-testid="section-markets">
+    <section id="markets" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-16" data-testid="section-markets">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <motion.h2
@@ -87,7 +88,7 @@ export function MarketsSection() {
           transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
           data-testid="text-markets-footer"
         >
-          All Nado perps are quoted in USDT0. Volume Bot trades Nado spot products (KBTC, WETH, USDC).
+          All Nado perps are quoted in <Ticker>USDT0</Ticker>. Volume Bot trades Nado spot products (KBTC, WETH, USDC).
         </motion.p>
       </div>
     </section>

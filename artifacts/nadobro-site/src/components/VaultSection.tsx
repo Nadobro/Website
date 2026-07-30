@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import vaultCard from '../assets/vault-nlp-card.png';
+import { Ticker } from './Ticker';
 
 /**
  * Nado Vault (NLP) — the "1-click" feature.
@@ -7,7 +8,7 @@ import vaultCard from '../assets/vault-nlp-card.png';
  */
 export function VaultSection() {
   return (
-    <section className="relative py-24 md:py-32 px-6 border-t border-border" data-testid="section-vault">
+    <section id="vault" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-16" data-testid="section-vault">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -25,7 +26,7 @@ export function VaultSection() {
                 Nado Vault (NLP): one-tap liquidity
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed" data-testid="text-vault-description">
-                NadoBro's in-Telegram surface for NLP, the Nado Liquidity Provider vault. Deposit USDT0, receive NLP tokens representing a proportional claim on Nado's market-making sub-vaults, and earn a share of the venue's institutional MM yield plus points.
+                NadoBro's in-Telegram surface for NLP, the Nado Liquidity Provider vault. Deposit <Ticker>USDT0</Ticker>, receive NLP tokens representing a proportional claim on Nado's market-making sub-vaults, and earn a share of the venue's institutional MM yield plus points.
               </p>
             </div>
           </div>
@@ -36,8 +37,8 @@ export function VaultSection() {
                 <h3 className="font-semibold text-sm mb-2 text-foreground">What you see</h3>
                 <ul className="space-y-1.5 text-sm text-muted-foreground">
                   <li>• Your NLP token balance</li>
-                  <li>• USDT0 NAV (net asset value)</li>
-                  <li>• Idle USDT0 available</li>
+                  <li>• <Ticker>USDT0</Ticker> NAV (net asset value)</li>
+                  <li>• Idle <Ticker>USDT0</Ticker> available</li>
                   <li>• Deposit room under Private Alpha cap</li>
                   <li>• 4-day lockup countdown post-mint</li>
                 </ul>
@@ -47,7 +48,7 @@ export function VaultSection() {
                 <h3 className="font-semibold text-sm mb-2 text-foreground">What you do</h3>
                 <ul className="space-y-1.5 text-sm text-muted-foreground">
                   <li>• <strong>Deposit</strong> to mint NLP tokens</li>
-                  <li>• <strong>Withdraw</strong> to burn NLP and reclaim USDT0</li>
+                  <li>• <strong>Withdraw</strong> to burn NLP and reclaim <Ticker>USDT0</Ticker></li>
                   <li>• <strong>Refresh</strong> to update NAV and cap data</li>
                   <li>• Get notified when a deposit slot opens</li>
                 </ul>

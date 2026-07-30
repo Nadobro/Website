@@ -2,10 +2,15 @@ import { Logo } from './Logo';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from './ThemeProvider';
 
+/**
+ * In-page section jumps rather than outbound links. The external ones (docs,
+ * X, GitHub) all still live in the footer, which is where people look for them
+ * once they have finished reading.
+ */
 const NAV_LINKS = [
-  { label: 'Docs', href: 'https://nadobro.gitbook.io/docs', testId: 'link-docs' },
-  { label: 'Twitter', href: 'https://x.com/Nadobro_', testId: 'link-twitter' },
-  { label: 'GitHub', href: 'https://github.com/jayblitz/Nadobro_bot', testId: 'link-github' },
+  { label: 'Features', href: '#features', testId: 'link-features' },
+  { label: 'Strategies', href: '#strategies', testId: 'link-strategies' },
+  { label: 'Vault', href: '#vault', testId: 'link-vault' },
 ];
 
 export function Navbar() {
@@ -17,27 +22,29 @@ export function Navbar() {
       data-testid="navbar"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Logo />
+        {/* Three tracks with equal 1fr flanks, so the centre column lands on the
+            true midpoint of the bar rather than wherever the logo happens to end. */}
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center h-16 gap-4">
+          <div className="flex items-center">
+            <Logo />
+          </div>
 
-          <div className="flex items-center gap-2 sm:gap-4 md:gap-6">
-            {/* Secondary links collapse below md -- every one of them is repeated
-                in the footer, so a hamburger would add a layer for no new content. */}
-            <div className="hidden md:flex items-center gap-6">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  data-testid={link.testId}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
+          {/* Section jumps collapse below md. Scrolling still reaches every one
+              of them, so a hamburger would add a layer for no new content. */}
+          <div className="hidden md:flex items-center gap-8">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                data-testid={link.testId}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
 
+          <div className="flex items-center justify-end gap-2 sm:gap-4">
             <button
               onClick={toggleTheme}
               className="p-2 rounded-lg hover:bg-muted transition-colors"

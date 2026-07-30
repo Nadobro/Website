@@ -3,6 +3,7 @@ import mmShareCard from '../assets/mm-share-card.jpeg';
 import dnSpreads from '../assets/dn-spreads.png';
 import copyTraderCard from '../assets/copy-trader-card.jpeg';
 import volumeBotCard from '../assets/volume-bot-card.jpeg';
+import { Ticker } from './Ticker';
 
 /**
  * The strategies section — "treated special" per the owner's request.
@@ -13,7 +14,7 @@ import volumeBotCard from '../assets/volume-bot-card.jpeg';
  */
 export function StrategiesSection() {
   return (
-    <section className="relative py-24 md:py-32 px-6 border-t border-border overflow-hidden" data-testid="section-strategies">
+    <section id="strategies" className="relative py-24 md:py-32 px-6 border-t border-border overflow-hidden scroll-mt-16" data-testid="section-strategies">
       {/* Ambient gradient — softer, wider */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-accent/5 blur-3xl rounded-full pointer-events-none" />
 
@@ -252,7 +253,7 @@ export function StrategiesSection() {
                   </h3>
                 </div>
                 <p className="text-base text-muted-foreground leading-relaxed mb-5" data-testid="text-strategy-vb-description">
-                  An automated maker-volume strategy that rotates a fixed USDT0 amount through a single Nado spot product on a buy → wait → sell loop. Every order is posted post_only, so you only ever pay or earn the maker fee.
+                  An automated maker-volume strategy that rotates a fixed <Ticker>USDT0</Ticker> amount through a single Nado spot product on a buy → wait → sell loop. Every order is posted post_only, so you only ever pay or earn the maker fee.
                 </p>
                 <div className="space-y-1.5 text-xs text-muted-foreground font-mono">
                   <p>• 1× (spot only)</p>

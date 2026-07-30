@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import mmShareCard from '../assets/mm-share-card.jpeg';
+import dnSpreads from '../assets/dn-spreads.png';
 
 /**
  * The strategies section — "treated special" per the owner's request.
@@ -112,8 +113,8 @@ export function StrategiesSection() {
               <img
                 src={mmShareCard}
                 alt="A NadoBro share card for BTC:PERP-USDC running the RGrid strategy, showing 5,316.30 dollars of volume on Nado, 1.37 dollars in net fees and 6.45 dollars of PnL."
-                width={1024}
-                height={576}
+                width={1672}
+                height={941}
                 loading="lazy"
                 decoding="async"
                 className="w-full rounded-xl border border-border"
@@ -129,35 +130,64 @@ export function StrategiesSection() {
           </div>
         </motion.div>
 
-        {/* Delta Neutral, Copy Trading, Volume Bot — in a 3-column layout on desktop */}
-        <div className="grid md:grid-cols-3 gap-6">
+        {/* Delta Neutral: the other strategy that earns its own full-width card */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="mb-16 md:mb-20"
+          data-testid="strategy-delta-neutral"
+        >
+          <div className="border border-border rounded-2xl p-8 md:p-10 lg:p-12 bg-card">
+            <div className="flex items-start gap-4 mb-6">
+              <div className="shrink-0 w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
+                <span className="text-2xl" aria-hidden="true">📈</span>
+              </div>
+              <div>
+                <h3 className="font-display text-2xl md:text-3xl mb-2" data-testid="text-strategy-dn-title">
+                  Delta Neutral
+                </h3>
+                <p className="text-base text-muted-foreground leading-relaxed" data-testid="text-strategy-dn-description">
+                  Two offsetting legs, sized so your net exposure to price sits at roughly zero. NadoBro opens the pair for you, accrues funding hourly while the funding sign favors your side, and closes out on its own when the position drifts outside its target band.
+                </p>
+              </div>
+            </div>
+
+            <div className="mb-8 p-5 rounded-xl bg-muted/30 border border-border/50">
+              <p className="text-sm font-mono text-foreground leading-relaxed" data-testid="text-strategy-dn-economics">
+                Long spot, short perp, <strong className="text-accent">matched size</strong>. Whichever way BTC moves, one leg gains what the other gives up. What you are left holding is <strong className="text-accent">funding, interest and fees</strong>.
+              </p>
+            </div>
+
+            <figure data-testid="figure-dn-spreads">
+              <img
+                src={dnSpreads}
+                alt="The Spreads tab on Nado showing a delta neutral BTC position: 0.00160 kBTC long on spot against 0.00160 BTC short on perps, with spot PnL of plus 67 cents, perp PnL of plus 16 cents, and net PnL of plus 83 cents."
+                width={1600}
+                height={267}
+                loading="lazy"
+                decoding="async"
+                className="w-full rounded-xl border border-border"
+              />
+              <figcaption className="mt-3 text-xs text-muted-foreground">
+                A real spread running on Nado. The two legs are equal and opposite, so the direction of the market stops mattering.
+              </figcaption>
+            </figure>
+
+            <p className="mt-6 text-xs text-muted-foreground" data-testid="text-strategy-dn-usecase">
+              Reach for it when you expect funding to stay one-sided, or to park inventory between strategies without leaving Nado.
+            </p>
+          </div>
+        </motion.div>
+
+        {/* Copy Trading and Volume Bot */}
+        <div className="grid md:grid-cols-2 gap-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-            className="border border-border rounded-xl p-6 md:p-7 bg-card"
-            data-testid="strategy-delta-neutral"
-          >
-            <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-              <span className="text-xl" aria-hidden="true">📈</span>
-            </div>
-            <h3 className="font-display text-xl mb-3" data-testid="text-strategy-dn-title">
-              Delta Neutral
-            </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-4" data-testid="text-strategy-dn-description">
-              Holds offsetting long and short exposure to harvest funding while keeping price-direction PnL close to zero. NadoBro opens the offsetting pair sized so net delta ≈ 0, accrues funding hourly while the funding sign favors your delta, and performs automatic maintenance closes when the position drifts outside its target band.
-            </p>
-            <p className="text-xs text-muted-foreground">
-              Use it when you expect funding to stay one-sided, or to park inventory between strategies without exiting Nado.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
             className="border border-border rounded-xl p-6 md:p-7 bg-card"
             data-testid="strategy-copy-trading"
           >
@@ -182,7 +212,7 @@ export function StrategiesSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
+            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
             className="border border-border rounded-xl p-6 md:p-7 bg-card"
             data-testid="strategy-volume-bot"
           >

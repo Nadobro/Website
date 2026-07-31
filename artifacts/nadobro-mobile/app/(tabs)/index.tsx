@@ -16,6 +16,7 @@ import { GlowButton } from '@/components/GlowButton';
 import { LINKS } from '@/constants/links';
 import { useColors } from '@/hooks/useColors';
 
+const logo = require('@/assets/images/logo-transparent.png');
 const mascot = require('@/assets/images/mascot.png');
 
 export default function HomeScreen() {
@@ -38,6 +39,14 @@ export default function HomeScreen() {
       ]}
       showsVerticalScrollIndicator={false}
     >
+      <Image
+        source={logo}
+        style={styles.logo}
+        resizeMode="contain"
+        accessibilityLabel="NadoBro"
+        testID="home-logo"
+      />
+
       <View
         style={[
           styles.badge,
@@ -141,9 +150,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   logo: {
-    height: 44,
-    width: 200,
-    marginBottom: 20,
+    // The supplied artwork is a stacked lockup (monogram above wordmark) at
+    // roughly 1.25:1, not the wide banner this style previously assumed.
+    // Sized so the wordmark lands near the 10-14px cap height the website
+    // uses, which keeps it readable without competing with the mascot.
+    width: 160,
+    height: 128,
+    marginBottom: 12,
   },
   badge: {
     flexDirection: 'row',

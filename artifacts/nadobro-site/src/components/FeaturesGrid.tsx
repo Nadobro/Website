@@ -50,7 +50,7 @@ const features = [
 
 export function FeaturesGrid() {
   return (
-    <section id="features" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-16" data-testid="section-features">
+    <section id="features" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-features">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl mb-4" data-testid="text-features-headline">

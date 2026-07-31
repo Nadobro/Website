@@ -26,7 +26,7 @@ export function MarketsSection() {
   ];
 
   return (
-    <section id="markets" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-16" data-testid="section-markets">
+    <section id="markets" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-markets">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <motion.h2

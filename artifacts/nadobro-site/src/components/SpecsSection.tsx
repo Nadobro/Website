@@ -18,7 +18,7 @@ const specs = [
 
 export function SpecsSection() {
   return (
-    <section id="specs" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-16" data-testid="section-specs">
+    <section id="specs" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-specs">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
           <motion.h2

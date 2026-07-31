@@ -301,6 +301,16 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  /* The mobile section-chip row scrolls horizontally; a visible scrollbar
+     under the navbar reads as clutter on a phone. */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Volumetric glow effect for hero */

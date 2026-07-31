@@ -14,7 +14,7 @@ import { Ticker } from './Ticker';
  */
 export function StrategiesSection() {
   return (
-    <section id="strategies" className="relative py-24 md:py-32 px-6 border-t border-border overflow-hidden scroll-mt-16" data-testid="section-strategies">
+    <section id="strategies" className="relative py-24 md:py-32 px-6 border-t border-border overflow-hidden scroll-mt-28 md:scroll-mt-16" data-testid="section-strategies">
       {/* Ambient gradient — softer, wider */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-accent/5 blur-3xl rounded-full pointer-events-none" />
 

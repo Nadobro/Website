@@ -8,7 +8,7 @@ import { Ticker } from './Ticker';
  */
 export function VaultSection() {
   return (
-    <section id="vault" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-16" data-testid="section-vault">
+    <section id="vault" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-vault">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

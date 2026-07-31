@@ -11,6 +11,10 @@ const NAV_LINKS = [
   { label: 'Features', href: '#features', testId: 'link-features' },
   { label: 'Strategies', href: '#strategies', testId: 'link-strategies' },
   { label: 'Vault', href: '#vault', testId: 'link-vault' },
+  // The page is ~10,000px on a phone, so the mobile chip row covers every
+  // major section. Desktop keeps its curated trio; scrolling is cheap there.
+  { label: 'Markets', href: '#markets', testId: 'link-markets', mobileOnly: true },
+  { label: 'Specs', href: '#specs', testId: 'link-specs', mobileOnly: true },
 ];
 
 export function Navbar() {
@@ -32,7 +36,7 @@ export function Navbar() {
           {/* Section jumps collapse below md. Scrolling still reaches every one
               of them, so a hamburger would add a layer for no new content. */}
           <div className="hidden md:flex items-center gap-8">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.filter((link) => !link.mobileOnly).map((link) => (
               <a
                 key={link.label}
                 href={link.href}
@@ -85,6 +89,27 @@ export function Navbar() {
               </svg>
             </a>
           </div>
+        </div>
+
+        {/* Sub-md: the desktop links above are hidden, so a slim scrollable
+            chip row stands in. Same NAV_LINKS array, so the two cannot drift.
+            No open/close state — cheaper than a hamburger and never covers
+            the hero. Sections offset with scroll-mt-28 below md to clear
+            navbar (64px) + this row (~44px). */}
+        <div
+          className="md:hidden flex items-center gap-2 overflow-x-auto pb-2.5 -mx-4 px-4 no-scrollbar"
+          data-testid="nav-mobile-sections"
+        >
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              className="shrink-0 px-3 py-1.5 rounded-full border border-border bg-muted/50 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+              data-testid={`${link.testId}-mobile`}
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
       </div>
     </nav>

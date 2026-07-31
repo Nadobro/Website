@@ -267,11 +267,11 @@ export function StrategiesSection() {
                   </h3>
                 </div>
                 <p className="text-base text-muted-foreground leading-relaxed mb-5" data-testid="text-strategy-vb-description">
-                  An automated maker-volume strategy that rotates a fixed <Ticker>USDT0</Ticker> amount through a single Nado spot product on a buy → wait → sell loop. Every order is posted post_only, so you only ever pay or earn the maker fee.
+                  An automated volume strategy that rotates a fixed <Ticker>USDT0</Ticker> amount through a single Nado spot product on a buy → wait → sell loop. It runs on Nado spot only, and every order is now sent as a taker rather than posted to the book.
                 </p>
                 <div className="mb-5 p-5 rounded-xl bg-muted/30 border border-border/50">
                   <p className="text-sm font-mono text-foreground leading-relaxed" data-testid="text-strategy-vb-economics">
-                    Build maker volume without taking a directional bet. The same balance cycles through buys and sells, so your capital stays put while the volume adds up.
+                    Taker-only execution means every order fills straight away, which suits anyone who wants to build spot volume quickly and in quantity. The same balance cycles through buys and sells, so your capital stays put while the volume adds up.
                   </p>
                   <p className="text-sm font-mono text-foreground leading-relaxed mt-3">
                     Set a target once, watch it from Telegram, and it stops on its own when it gets there.
@@ -295,7 +295,7 @@ export function StrategiesSection() {
                   className="w-full rounded-xl border border-border"
                 />
                 <figcaption className="mt-3 text-xs text-muted-foreground">
-                  $102.37 of maker volume for four cents in fees. PnL is not what this one is for. The volume is.
+                  $102.37 of spot volume for four cents in fees. PnL is not what this one is for. The volume is.
                 </figcaption>
               </figure>
             </div>

@@ -12,8 +12,6 @@ const NAV_LINKS = [
   { label: 'Features', href: '#features', testId: 'link-features' },
   { label: 'Strategies', href: '#strategies', testId: 'link-strategies' },
   { label: 'Vault', href: '#vault', testId: 'link-vault' },
-  { label: 'Markets', href: '#markets', testId: 'link-markets' },
-  { label: 'Specs', href: '#specs', testId: 'link-specs' },
 ];
 
 const SECTION_IDS = NAV_LINKS.map((link) => link.href.slice(1));

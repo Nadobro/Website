@@ -21,7 +21,9 @@
     <meta property="og:url" content="https://nadobro.org/" />
     <!-- Absolute, unlike the favicon further down. A crawler fetches this with
          no page context to resolve against, and Telegram in particular drops a
-         relative og:image outright, so the card has to carry the full origin. -->
+         relative og:image outright, so the card has to carry the full origin.
+         If the production domain ever changes, og:url, og:image and
+         twitter:image all have to move together or previews break silently. -->
     <meta property="og:image" content="https://nadobro.org/media/share-card.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
@@ -46,7 +48,11 @@
 
     <!-- Relative, not root-relative: a leading slash escapes the artifact's
          base path and 404s in the workspace preview. -->
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <!-- The NB monogram is drawn art, so these are cut from the logo raster
+         rather than vectorised. favicon.ico carries 16/48 as well as 32 for
+         the implicit /favicon.ico fetch that browsers make regardless. -->
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

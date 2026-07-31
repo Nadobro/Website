@@ -4,3 +4,5 @@
 - [Framer Motion easing](framer-motion-easing.md) — a bezier number array in a typed `Variants` breaks the typecheck; `AnimatePresence mode="wait"` needs a single child.
 - [Scroll-reveal false contrast](scroll-reveal-false-contrast.md) — visual QA that screenshots right after scrolling catches fade-ins mid-flight and reports it as low contrast; measure settled opacity first.
 - [Task merges revive deleted code](task-merge-revives-edits.md) — after a merge lands, re-grep files you edited while the task was in flight; removals can come back behind a conditional flag.
+- [Deep-section screenshots](spa-deep-section-screenshots.md) — hash anchors never work in an SPA (element absent at parse time); hoist the section to the top of App instead.
+- [Nado market data](nado-market-data.md) — the docs page shows a 3-asset schema sample, not the universe; the live gateway endpoint is public and CORS-open.

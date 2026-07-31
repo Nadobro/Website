@@ -1,29 +1,102 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Ticker } from './Ticker';
 
 /**
  * Markets — crypto, FX, commodities, tokenized equities.
  * Real breadth across asset classes, not just crypto pairs.
+ *
+ * Symbols are curated by hand because asset class cannot be inferred from a
+ * ticker: a new NFLX-PERP listing would be indistinguishable from a token, and
+ * an "unknown means crypto" rule would eventually print something false.
+ * The market counts, which are the part that actually goes stale, are read
+ * live from Nado's public assets endpoint and fall back to the last verified
+ * figures if the call fails. That keeps the page honest without letting a
+ * third-party outage blank out a marketing section.
  */
+
+const ASSETS_ENDPOINT = 'https://gateway.prod.nado.xyz/v2/assets';
+
+// Verified against gateway.prod.nado.xyz/v2/assets on 31 July 2026.
+const FALLBACK_COUNTS = { perps: 72, spot: 14 };
+
+const assetClasses = [
+  {
+    category: 'Crypto',
+    blurb: 'Majors, L1s, DeFi and memes.',
+    examples: ['BTC', 'ETH', 'SOL', 'XRP', 'BNB', 'DOGE', 'HYPE', 'SUI', 'LINK', 'AVAX', 'TON', 'TAO', 'ONDO', 'ENA', 'kPEPE', 'kBONK'],
+  },
+  {
+    category: 'Equities',
+    blurb: 'US tech, index trackers, even private names.',
+    examples: ['NVDA', 'TSLA', 'AAPL', 'MSFT', 'META', 'AMZN', 'GOOGL', 'AMD', 'MSTR', 'SPY', 'QQQ', 'SPCX'],
+  },
+  {
+    category: 'FX',
+    blurb: 'The three majors, on chain.',
+    examples: ['EURUSD', 'GBPUSD', 'USDJPY'],
+  },
+  {
+    category: 'Commodities',
+    blurb: 'Oil and precious metals.',
+    examples: ['WTI', 'XAG', 'XAUT'],
+  },
+];
+
+const spotAssets = ['KBTC', 'WETH', 'USDC', 'XAUT0', 'NLP', 'wNVDAx', 'wTSLAx', 'wSPYx', 'wAAPLx'];
+
+type Counts = { perps: number; spot: number };
+
+/** Reads live market counts, silently keeping the fallback if anything fails. */
+function useMarketCounts(): Counts {
+  const [counts, setCounts] = useState<Counts>(FALLBACK_COUNTS);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch(ASSETS_ENDPOINT, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then((data: unknown) => {
+        // Validate the shape rather than the values, so a legitimate zero on
+        // one side is still trusted while an empty or reshaped payload is not.
+        if (!Array.isArray(data) || data.length === 0) return;
+        const looksLikeAssets = data.some((a) => a && typeof a === 'object' && 'market_type' in a);
+        if (!looksLikeAssets) return;
+
+        setCounts({
+          perps: data.filter((a) => a?.market_type === 'perp').length,
+          spot: data.filter((a) => a?.market_type === 'spot').length,
+        });
+      })
+      .catch(() => {
+        /* Offline, blocked or reshaped. The fallback figures already render. */
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  return counts;
+}
+
+/** Symbol chips as a labelled list, so screen readers can navigate them. */
+function SymbolList({ label, symbols, testIdPrefix }: { label: string; symbols: string[]; testIdPrefix: string }) {
+  return (
+    <ul className="flex flex-wrap gap-2 list-none p-0 m-0" aria-label={label}>
+      {symbols.map((symbol, j) => (
+        <li
+          key={symbol}
+          className="inline-block px-2.5 py-1 rounded-md bg-muted text-xs font-mono text-foreground"
+          data-testid={`${testIdPrefix}-${j}`}
+        >
+          {symbol}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function MarketsSection() {
-  const assetClasses = [
-    {
-      category: 'Crypto',
-      examples: ['BTC', 'ETH', 'SOL', 'HYPE'],
-    },
-    {
-      category: 'FX',
-      examples: ['EUR-USD'],
-    },
-    {
-      category: 'Commodities',
-      examples: ['WTI (oil)'],
-    },
-    {
-      category: 'Equities (xStocks)',
-      examples: ['SPY', 'QQQ', 'TSLA'],
-    },
-  ];
+  const { perps, spot } = useMarketCounts();
 
   return (
     <section id="markets" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-markets">
@@ -47,14 +120,22 @@ export function MarketsSection() {
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
             data-testid="text-markets-subheadline"
           >
-            All perpetual futures and spot assets on Nado DEX. Crypto, FX, commodities, and tokenized equities via xStocks. New pairs appear automatically as Nado lists them.
+            Nado lists{' '}
+            <strong className="text-foreground font-semibold" data-testid="text-markets-perp-count">
+              {perps} perpetual markets
+            </strong>{' '}
+            and{' '}
+            <strong className="text-foreground font-semibold" data-testid="text-markets-spot-count">
+              {spot} spot products
+            </strong>
+            , spanning crypto, tokenized equities, FX and commodities. The symbols below are a selection of what is live right now.
           </motion.p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 gap-6 mb-6">
           {assetClasses.map((assetClass, i) => (
             <motion.div
-              key={i}
+              key={assetClass.category}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
@@ -62,23 +143,33 @@ export function MarketsSection() {
               className="border border-border rounded-xl p-6 bg-card"
               data-testid={`card-market-${i}`}
             >
-              <h3 className="font-semibold text-base mb-3 text-accent" data-testid={`text-market-category-${i}`}>
+              <h3 className="font-semibold text-base text-accent mb-1" data-testid={`text-market-category-${i}`}>
                 {assetClass.category}
               </h3>
-              <div className="flex flex-wrap gap-2">
-                {assetClass.examples.map((example, j) => (
-                  <span
-                    key={j}
-                    className="inline-block px-2.5 py-1 rounded-md bg-muted text-xs font-mono text-foreground"
-                    data-testid={`tag-market-example-${i}-${j}`}
-                  >
-                    {example}
-                  </span>
-                ))}
-              </div>
+              <p className="text-xs text-muted-foreground mb-4">{assetClass.blurb}</p>
+              <SymbolList
+                label={`${assetClass.category} markets`}
+                symbols={assetClass.examples}
+                testIdPrefix={`tag-market-example-${i}`}
+              />
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.5, delay: 0.32, ease: "easeOut" }}
+          className="border border-border rounded-xl p-6 bg-card"
+          data-testid="card-market-spot"
+        >
+          <h3 className="font-semibold text-base text-accent mb-1">Spot</h3>
+          <p className="text-xs text-muted-foreground mb-4">
+            Held outright rather than as a position. Wrapped equities carry the <span className="font-mono">w…x</span> prefix.
+          </p>
+          <SymbolList label="Spot products" symbols={spotAssets} testIdPrefix="tag-market-spot" />
+        </motion.div>
 
         <motion.p
           className="text-sm text-muted-foreground text-center mt-8"
@@ -88,7 +179,7 @@ export function MarketsSection() {
           transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
           data-testid="text-markets-footer"
         >
-          All Nado perps are quoted in <Ticker>USDT0</Ticker>. Volume Bot trades Nado spot products (KBTC, WETH, USDC).
+          Counts are read live from Nado. Perps trade as <span className="font-mono text-[0.94em]">SYMBOL-PERP</span> and are quoted in <Ticker>USDT0</Ticker>. Volume Bot trades Nado spot products such as KBTC, WETH and USDC.
         </motion.p>
       </div>
     </section>

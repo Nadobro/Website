@@ -1,4 +1,5 @@
 import { ThemeProvider } from './components/ThemeProvider';
+import { SectionBoundary } from './components/SectionBoundary';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { FeaturesGrid } from './components/FeaturesGrid';
@@ -14,18 +15,38 @@ function App() {
   return (
     <ThemeProvider>
       <div className="relative min-h-screen">
-        <Navbar />
+        <SectionBoundary name="Navbar">
+          <Navbar />
+        </SectionBoundary>
         <main className="relative">
-          <Hero />
-          <FeaturesGrid />
-          <StrategiesSection />
-          <VaultSection />
-          <CustodySection />
-          <MarketsSection />
-          <SpecsSection />
-          <CTASection />
+          <SectionBoundary name="Hero">
+            <Hero />
+          </SectionBoundary>
+          <SectionBoundary name="FeaturesGrid">
+            <FeaturesGrid />
+          </SectionBoundary>
+          <SectionBoundary name="StrategiesSection">
+            <StrategiesSection />
+          </SectionBoundary>
+          <SectionBoundary name="VaultSection">
+            <VaultSection />
+          </SectionBoundary>
+          <SectionBoundary name="CustodySection">
+            <CustodySection />
+          </SectionBoundary>
+          <SectionBoundary name="MarketsSection">
+            <MarketsSection />
+          </SectionBoundary>
+          <SectionBoundary name="SpecsSection">
+            <SpecsSection />
+          </SectionBoundary>
+          <SectionBoundary name="CTASection">
+            <CTASection />
+          </SectionBoundary>
         </main>
-        <Footer />
+        <SectionBoundary name="Footer">
+          <Footer />
+        </SectionBoundary>
       </div>
     </ThemeProvider>
   );

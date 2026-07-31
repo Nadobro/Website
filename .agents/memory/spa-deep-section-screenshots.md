@@ -20,3 +20,5 @@ renders fine. Grep for leftovers before moving on.
 Framer Motion `whileInView` with a negative `viewport.margin` will not fire for
 an element near the bottom edge of a short viewport, so the section
 photographs blank and reads as a rendering bug rather than a capture artifact.
+
+**Also:** the hoisted/trimmed App.tsx is easy to leave behind as an uncommitted debug edit — on 31 Jul 2026 the live site was serving only 2 of 8 sections. After any screenshot hoist, `git diff` App.tsx and restore the full section list.

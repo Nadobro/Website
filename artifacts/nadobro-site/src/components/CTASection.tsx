@@ -13,9 +13,7 @@ export function CTASection() {
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl mb-6" data-testid="text-cta-headline">
             Your trading bro for life
           </h2>
-          <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto" data-testid="text-cta-subheadline">
-            Built on Nado, powered by InkOnchain. No downloads, no browser windows. Just open the bot and start trading.
-          </p>
+          <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto" data-testid="text-cta-subheadline">Built on Nado, powered by InkOnchain. No need for trading desk, no browser, no chart. Just open the bot and start trading.</p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a

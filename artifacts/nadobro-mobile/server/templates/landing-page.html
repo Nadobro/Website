@@ -386,7 +386,17 @@
             </div>
             <p class="step-description">Use your phone's camera or Expo Go</p>
             <div class="qr-code" id="qr-code"></div>
-            <a href="exps://EXPS_URL_PLACEHOLDER" class="open-button"
+            <!--
+              This href is the single source of truth for the deep link. The
+              script below reads it back out of the DOM rather than having the
+              server splice a hostname into a JavaScript string literal, so a
+              hostile Host header has no quoted string to break out of. The
+              server validates and HTML-escapes the value as well.
+            -->
+            <a
+              id="open-in-expo"
+              href="exps://EXPS_URL_PLACEHOLDER"
+              class="open-button"
               >Open in Expo Go</a
             >
           </div>
@@ -419,7 +429,18 @@
           /iPhone|iPad|iPod/i.test(ua) ||
           (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-        const deepLink = "exps://EXPS_URL_PLACEHOLDER";
+        // getAttribute returns the literal attribute text, already decoded by
+        // the HTML parser, so nothing here is ever evaluated as code.
+        const openInExpoEl = document.getElementById("open-in-expo");
+        const deepLink = openInExpoEl
+          ? openInExpoEl.getAttribute("href")
+          : "";
+
+        // When the server cannot settle on a trusted hostname it renders a bare
+        // "exps://". That is still a truthy string, so guard on a real host
+        // rather than on the link being present, or the redirect below would
+        // fire at a scheme with nothing after it.
+        const deepLinkIsUsable = /^exps:\/\/[^/]+/.test(deepLink);
 
         // Adjust store buttons based on platform
         const appStoreBtn = document.getElementById("app-store-btn");
@@ -466,7 +487,7 @@
           console.error("QR code could not be rendered", err);
         }
 
-        if (isAndroid || isIOS) {
+        if (deepLinkIsUsable && (isAndroid || isIOS)) {
           loadingEl.style.display = "block";
           contentEl.style.display = "none";
           window.location.href = deepLink;

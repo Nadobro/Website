@@ -30,11 +30,10 @@ export const EXTERNAL_LINKS: Record<string, string> = {
   'link-footer-bot': 'https://t.me/Nadbro_bot',
   'link-footer-docs': 'https://nadobro.gitbook.io/docs',
   'link-footer-nado': 'https://app.nado.xyz?join=fzposwx',
-  'link-footer-github': 'https://github.com/jayblitz/Nadobro_bot',
-  'link-footer-guides': 'https://nadobro.gitbook.io/docs',
+  'link-footer-github': 'https://github.com/Nadobro',
   'link-footer-twitter': 'https://x.com/Nadobro_',
   'link-footer-telegram': 'https://t.me/Nadobro1',
-  'icon-footer-github': 'https://github.com/jayblitz/Nadobro_bot',
+  'icon-footer-github': 'https://github.com/Nadobro',
   'icon-footer-twitter': 'https://x.com/Nadobro_',
   'icon-footer-telegram': 'https://t.me/Nadbro_bot',
 };

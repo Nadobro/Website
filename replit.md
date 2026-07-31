@@ -27,7 +27,7 @@ Restart a workflow after changing code, packages, or run commands. Only the main
 
 ## Product facts — source of truth
 
-Product claims on the site come from the official docs at <https://nadobro.gitbook.io/docs> (each page is also available as Markdown by appending `.md`, and `llms.txt` is the full index), cross-checked against the bot repo at <https://github.com/jayblitz/Nadobro_bot>.
+Product claims on the site come from the official docs at <https://nadobro.gitbook.io/docs> (each page is also available as Markdown by appending `.md`, and `llms.txt` is the full index), cross-checked against the project's GitHub at <https://github.com/Nadobro>.
 
 **Do not invent, extrapolate, or round any product fact** — no numbers, fees, limits, capabilities, or product names that aren't in those two sources. This site describes a financial product.
 
@@ -39,7 +39,7 @@ Facts the docs get wrong or ambiguous, resolved by the owner:
 - **Volume Bot is taker-only and spot-only.** The owner switched it off `post_only` maker orders; every order is now sent as a taker, which fills immediately and suits people who want spot volume quickly and in quantity. Any copy describing it as a maker-volume strategy is stale.
 - **NadoBro trades every market Nado lists**, both perps and spot. Confirmed by the owner on 31 July 2026.
 - **Brand casing.** The name is written **NadoBro** in prose. It appears in caps only in the logo lockup, and that lockup is artwork rather than text, so the caps come from the image while the accessible name stays `NadoBro`.
-- **External handles do not follow the brand casing and must never be "corrected".** The Telegram bot is `t.me/Nadbro_bot` (no `o` after `Nad`); the Telegram community group is a different handle, `t.me/Nadobro1`, and the two must never be normalized to each other. X is `x.com/Nadobro_`, GitHub is `github.com/jayblitz/Nadobro_bot`. The brand sheet prints `t.me/NadoBroBot`, which is wrong. Confirmed by the owner on 31 July 2026.
+- **External handles do not follow the brand casing and must never be "corrected".** The Telegram bot is `t.me/Nadbro_bot` (no `o` after `Nad`); the Telegram community group is a different handle, `t.me/Nadobro1`, and the two must never be normalized to each other. X is `x.com/Nadobro_`, GitHub is `github.com/Nadobro`. The brand sheet prints `t.me/NadoBroBot`, which is wrong. Confirmed by the owner on 31 July 2026.
 - **Links to the DEX carry the owner's join code**: `https://app.nado.xyz?join=fzposwx`. This is a join link, not a paid referral, so it stays consistent with the no-referral-rewards rule below.
 - **NLP is not tradable.** Nado’s assets feed returns it with `market_type: "spot"`, but it is the Nado LP vault token, not a market. The feed carries no tradability flag, so it has to be excluded by name wherever spot products are listed or counted.
 

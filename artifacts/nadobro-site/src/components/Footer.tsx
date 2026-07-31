@@ -63,24 +63,13 @@ export function Footer() {
               <ul className="space-y-1">
                 <li>
                   <a 
-                    href="https://github.com/jayblitz/Nadobro_bot" 
+                    href="https://github.com/Nadobro" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="inline-block py-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
                     data-testid="link-footer-github"
                   >
                     GitHub
-                  </a>
-                </li>
-                <li>
-                  <a 
-                    href="https://nadobro.gitbook.io/docs" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-block py-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    data-testid="link-footer-guides"
-                  >
-                    Guides
                   </a>
                 </li>
               </ul>
@@ -122,7 +111,7 @@ export function Footer() {
           
           <div className="flex items-center gap-1">
             <a 
-              href="https://github.com/jayblitz/Nadobro_bot" 
+              href="https://github.com/Nadobro" 
               target="_blank" 
               rel="noopener noreferrer"
               className="inline-flex p-1.5 text-muted-foreground hover:text-foreground transition-colors"

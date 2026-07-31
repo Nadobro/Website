@@ -39,7 +39,7 @@ export function SpecsSection() {
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
             data-testid="text-specs-subheadline"
           >
-            Powered by Nado DEX on Ink L2 (Kraken's Optimistic Rollup on Ethereum). Trade crypto, FX, commodities, and tokenized equities.
+            Everything runs on Nado DEX, an order-book exchange on Ink, Kraken's Ethereum rollup. Trade crypto, FX, commodities, and tokenized stocks.
           </motion.p>
         </div>
 

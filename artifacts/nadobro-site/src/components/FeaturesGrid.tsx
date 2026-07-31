@@ -19,7 +19,7 @@ const features = [
   {
     emoji: '📊',
     title: 'Market Making Strategies',
-    description: 'Four maker modes on Nado perps (GRID, Reverse GRID, Dynamic GRID, Mid Mode) with native venue minimums and a Tiny Budget Preset.',
+    description: 'Four ways to quote the book (GRID, Reverse GRID, Dynamic GRID, Mid Mode). A Tiny Budget Preset makes it work for small accounts too.',
   },
   {
     emoji: '📈',

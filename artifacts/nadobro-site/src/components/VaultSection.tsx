@@ -26,7 +26,7 @@ export function VaultSection() {
                 Nado Vault (NLP): one-tap liquidity
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed" data-testid="text-vault-description">
-                NadoBro's in-Telegram surface for NLP, the Nado Liquidity Provider vault. Deposit <Ticker>USDT0</Ticker>, receive NLP tokens representing a proportional claim on Nado's market-making sub-vaults, and earn a share of the venue's institutional MM yield plus points.
+                The Nado Liquidity Provider vault, managed from a Telegram chat. Deposit <Ticker>USDT0</Ticker> and get NLP tokens for your share of the vault. Your money backs Nado's own market makers, and you earn a cut of what they make, plus points.
               </p>
             </div>
           </div>
@@ -72,7 +72,7 @@ export function VaultSection() {
           </div>
 
           <p className="text-xs text-muted-foreground">
-            Earn institutional market-making yield and Nado Season 1 points, all from a Telegram button.
+            Deposits are capped during Private Alpha, so the bot can ping you the moment a slot opens.
           </p>
         </motion.div>
       </div>

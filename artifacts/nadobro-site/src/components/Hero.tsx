@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Play } from 'lucide-react';
+import { Play, Volume2, VolumeX } from 'lucide-react';
 
 const VIDEO_MP4 = `${import.meta.env.BASE_URL}media/nadobro-demo.mp4`;
 const VIDEO_WEBM = `${import.meta.env.BASE_URL}media/nadobro-demo.webm`;
@@ -9,28 +9,60 @@ const VIDEO_POSTER = `${import.meta.env.BASE_URL}media/nadobro-demo-poster.jpg`;
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [needsTap, setNeedsTap] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
 
-  // Muted autoplay is allowed by most browsers, but not all: iOS Low Power Mode,
-  // "reduce motion" data-saver modes and some hardened browsers still block it.
-  // Attempt playback explicitly and fall back to a tap affordance so the demo is
-  // never silently stuck on the poster frame.
+  // No browser will autoplay audio to a visitor who has not interacted with the
+  // page yet, so sound on first paint can be asked for but never guaranteed.
+  // Ask anyway: try unmuted, and drop to a muted play the moment the browser
+  // refuses, so the demo never sits frozen on the poster frame. Chrome scores
+  // engagement per site and does grant sound to returning visitors, so this is
+  // worth attempting rather than assuming failure. Everyone else is one tap away
+  // via the sound button.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
     let cancelled = false;
+    let soundDecided = false;
+
+    const playMuted = () => {
+      video.muted = true;
+      if (!cancelled) setIsMuted(true);
+      return video
+        .play()
+        .then(() => {
+          if (!cancelled) setNeedsTap(false);
+        })
+        .catch(() => {
+          if (!cancelled) setNeedsTap(true);
+        });
+    };
 
     const attempt = () => {
-      const promise = video.play();
-      if (promise && typeof promise.catch === 'function') {
-        promise
-          .then(() => {
-            if (!cancelled) setNeedsTap(false);
-          })
-          .catch(() => {
-            if (!cancelled) setNeedsTap(true);
-          });
+      // Once the sound question is answered, later calls only resume playback;
+      // they must not yank audio back on behind the visitor's back.
+      if (soundDecided) {
+        if (video.paused) void video.play().catch(() => undefined);
+        return;
       }
+      video.muted = false;
+      void video
+        .play()
+        .then(() => {
+          soundDecided = true;
+          if (!cancelled) {
+            setIsMuted(false);
+            setNeedsTap(false);
+          }
+        })
+        .catch((err: unknown) => {
+          // NotAllowedError is the autoplay policy specifically refusing sound.
+          // A decode or network hiccup should not permanently force muted.
+          if (err instanceof DOMException && err.name === 'NotAllowedError') {
+            soundDecided = true;
+          }
+          void playMuted();
+        });
     };
 
     attempt();
@@ -41,7 +73,9 @@ export function Hero() {
     // so the demo starts on its own instead of waiting for a deliberate tap.
     const gestures = ['pointerdown', 'keydown', 'touchstart', 'scroll'] as const;
     const onGesture = () => {
-      attempt();
+      // Resume only. Turning sound on off the back of an unrelated click is how
+      // visitors get ambushed by audio, so that stays behind the sound button.
+      if (video.paused) void video.play().catch(() => undefined);
       gestures.forEach((g) => window.removeEventListener(g, onGesture));
     };
     gestures.forEach((g) =>
@@ -62,6 +96,17 @@ export function Hero() {
       .play()
       .then(() => setNeedsTap(false))
       .catch(() => setNeedsTap(true));
+  };
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
+    // The click itself is the gesture the browser was holding out for, so a
+    // video that was blocked entirely can start here too.
+    if (!nextMuted) void video.play().catch(() => undefined);
   };
 
   return (
@@ -152,6 +197,25 @@ export function Hero() {
             <source src={VIDEO_MP4} type="video/mp4" />
             <source src={VIDEO_WEBM} type="video/webm" />
           </video>
+
+          {/* Always visible, because a muted demo gives the visitor no hint that
+              there is a soundtrack at all. Sits above the tap-to-play overlay so
+              it stays reachable when playback itself was blocked. */}
+          <button
+            type="button"
+            onClick={toggleSound}
+            className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-background/70 px-3 py-1.5 text-xs font-medium text-foreground backdrop-blur-sm transition-colors hover:bg-background/90"
+            aria-pressed={!isMuted}
+            aria-label={isMuted ? 'Turn the demo sound on' : 'Turn the demo sound off'}
+            data-testid="button-toggle-sound"
+          >
+            {isMuted ? (
+              <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span>{isMuted ? 'Sound on' : 'Sound off'}</span>
+          </button>
 
           {needsTap && (
             <button

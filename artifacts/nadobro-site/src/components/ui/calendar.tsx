@@ -128,7 +128,10 @@ function Calendar({
           return (
             <div
               data-slot="calendar"
-              ref={rootRef}
+              // react-day-picker resolves 'react' to a second copy of
+              // @types/react (hoisted for the Expo app), so this Ref is a
+              // nominally different but structurally identical type.
+              ref={rootRef as React.Ref<HTMLDivElement>}
               className={cn(className)}
               {...props}
             />

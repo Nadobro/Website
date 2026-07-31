@@ -9,3 +9,4 @@
 - [Wordmark art vs typeface](font-matching-workflow.md) — accent marks inside letters mean it is drawn art and no font will be accepted; cut the raster instead, and re-check the narrowest breakpoint after.
 - [Concurrent edits race](concurrent-edits-race.md) — two edits to one file in one batch can both report failure while one silently applies; use a node heredoc with match assertions.
 - [Overflow metrics miss clipping](overflow-metrics-miss-clipping.md) — `overflow-hidden` keeps scrollWidth equal to the viewport, so a "no horizontal scroll" audit still hides cut-off text; demand a narrow-width screenshot.
+- [Two @types/react copies](duplicate-react-types.md) — Expo pins an older line than the web catalog, so `Ref<T> is not assignable to Ref<T>`; tsconfig `paths` does not fix it and a global override risks the mobile app.

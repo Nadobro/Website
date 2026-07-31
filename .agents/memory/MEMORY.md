@@ -13,3 +13,4 @@
 - [NadoBro declined work](nadobro-declined-work.md) — Bro Chat stays a text tile with no screenshot, plus other turned-down page additions; the owner prefers an honest gap over invented UI.
 - [Playwright e2e on Replit](playwright-on-replit.md) — Nix-store Chromium and version pinning, preview build over dev server, and why smooth scrolling makes scroll walks lie.
 - [Cutting logo backgrounds](logo-background-removal.md) — corner floodfill leaves letter counters opaque; key the background colour globally and preview on the destination dark.
+- [CORS allowlists and SRI](cors-and-sri-hardening.md) — the cors origin callback never rejects, it only omits the header; SRI failing closed kills unguarded inline code after it.

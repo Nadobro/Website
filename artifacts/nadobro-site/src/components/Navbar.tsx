@@ -11,10 +11,6 @@ const NAV_LINKS = [
   { label: 'Features', href: '#features', testId: 'link-features' },
   { label: 'Strategies', href: '#strategies', testId: 'link-strategies' },
   { label: 'Vault', href: '#vault', testId: 'link-vault' },
-  // The page is ~10,000px on a phone, so the mobile chip row covers every
-  // major section. Desktop keeps its curated trio; scrolling is cheap there.
-  { label: 'Markets', href: '#markets', testId: 'link-markets', mobileOnly: true },
-  { label: 'Specs', href: '#specs', testId: 'link-specs', mobileOnly: true },
 ];
 
 export function Navbar() {
@@ -36,7 +32,7 @@ export function Navbar() {
           {/* Section jumps collapse below md. Scrolling still reaches every one
               of them, so a hamburger would add a layer for no new content. */}
           <div className="hidden md:flex items-center gap-8">
-            {NAV_LINKS.filter((link) => !link.mobileOnly).map((link) => (
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}

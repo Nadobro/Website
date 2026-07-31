@@ -28,7 +28,7 @@ export function CustodySection() {
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
             data-testid="text-custody-subheadline"
           >
-            Your keys never leave your device. NadoBro uses a Linked Signer (1CT), which is a separate key that can only act on one specific subaccount, and only for trading.
+            Your wallet keys stay yours. NadoBro trades through a Linked Signer (1CT), a separate key that can only act on one specific Nado subaccount and only for trading. It cannot deposit or withdraw assets to and from your account.
           </motion.p>
         </div>
 

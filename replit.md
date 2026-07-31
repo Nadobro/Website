@@ -35,6 +35,7 @@ Facts the docs get wrong or ambiguous, resolved by the owner:
 
 - **Leverage** — up to 50x on BTC and ETH; every other asset has its own cap (SOL 40x, HYPE 10x). The docs contradict themselves here (Placing Trades says 50x, the FAQ says 40x). Never state a blanket "50x" for all assets.
 - **Nado Vault ≠ custody.** The Vault is NLP, the Nado Liquidity Provider vault. Self-custody is a separate feature called Linked Signer (1CT). An earlier version of the site conflated the two.
+- **Custody is framed by permissions, not key location.** Say that the user's wallet keys stay theirs and that NadoBro cannot deposit or withdraw assets to and from the account. Do not write "your keys never leave your device" — the 1CT signer is generated on device but held encrypted at rest in NadoBro's store, which `/revoke` clears, so that phrasing contradicts the rest of the section.
 
 Not live — must not appear on the site:
 

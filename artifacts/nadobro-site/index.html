@@ -18,11 +18,18 @@
       content="Telegram-native perpetual futures on Nado DEX (Ink L2). Text-to-trade, market making, delta neutral, copy trading, and one-tap Nado Vault access. Self-custody via Linked Signer."
     />
     <meta property="og:type" content="website" />
-    <!-- Relative so it resolves correctly under the artifact base path and in
-         production. Swap for a purpose-built 1200x630 card when one exists. -->
-    <meta property="og:image" content="media/nadobro-demo-poster.jpg" />
-    <meta property="og:image:width" content="1440" />
-    <meta property="og:image:height" content="912" />
+    <meta property="og:url" content="https://nadobro.org/" />
+    <!-- Absolute, unlike the favicon further down. A crawler fetches this with
+         no page context to resolve against, and Telegram in particular drops a
+         relative og:image outright, so the card has to carry the full origin. -->
+    <meta property="og:image" content="https://nadobro.org/media/share-card.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta
+      property="og:image:alt"
+      content="NadoBro. Your Trading Companion for Life."
+    />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@Nadobro_" />
@@ -31,7 +38,11 @@
       name="twitter:description"
       content="Telegram-native perpetual futures on Nado DEX (Ink L2). Text-to-trade, market making, delta neutral, copy trading, and one-tap Nado Vault access."
     />
-    <meta name="twitter:image" content="media/nadobro-demo-poster.jpg" />
+    <meta name="twitter:image" content="https://nadobro.org/media/share-card.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="NadoBro. Your Trading Companion for Life."
+    />
 
     <!-- Relative, not root-relative: a leading slash escapes the artifact's
          base path and 404s in the workspace preview. -->

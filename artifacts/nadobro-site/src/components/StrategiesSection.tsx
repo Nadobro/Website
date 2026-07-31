@@ -69,8 +69,11 @@ export function StrategiesSection() {
             </div>
 
             <div className="mb-6 p-5 rounded-xl bg-muted/30 border border-border/50">
-              <p className="text-sm font-mono text-foreground leading-relaxed" data-testid="text-strategy-mm-economics">
-                On Nado, takers pay <strong className="text-accent">1.5 bp</strong> and makers earn up to <strong className="text-accent">−0.8 bp</strong>. That leaves a <strong className="text-accent">2.3 bp</strong> fee gap per round-turn working in a maker&rsquo;s favor. What you actually keep comes down to fills, spread and inventory.
+              <p className="text-sm text-foreground leading-relaxed" data-testid="text-strategy-mm-economics">
+                NadoBro&rsquo;s market-making bots automatically place and manage maker orders on Nado, helping you capture spreads, earn maker rebates, and provide liquidity around the clock.
+              </p>
+              <p className="text-sm text-foreground leading-relaxed mt-3">
+                Set your strategy once, monitor it from Telegram, and let NadoBro handle the repetitive execution.
               </p>
             </div>
 

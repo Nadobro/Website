@@ -14,4 +14,5 @@
 - [Playwright e2e on Replit](playwright-on-replit.md) — Nix-store Chromium and version pinning, preview build over dev server, and why smooth scrolling makes scroll walks lie.
 - [Cutting logo backgrounds](logo-background-removal.md) — corner floodfill leaves letter counters opaque; key the background colour globally and preview on the destination dark.
 - [CORS allowlists and SRI](cors-and-sri-hardening.md) — the cors origin callback never rejects, it only omits the header; SRI failing closed kills unguarded inline code after it.
+- [Diagnosing a failing git push](replit-git-credential-diagnosis.md) — askpass returns an English sentence as the password when its backend times out; check word count before blaming GitHub settings.
 - [Trusting the Host header](host-header-handling.md) — a header in a URL base is a one-request process kill; validate hostnames instead of escaping them, and beware `$&` in `String.replace`.

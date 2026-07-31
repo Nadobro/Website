@@ -14,7 +14,16 @@ const NAV_LINKS = [
   { label: 'Vault', href: '#vault', testId: 'link-vault' },
 ];
 
-const SECTION_IDS = NAV_LINKS.map((link) => link.href.slice(1));
+// The mobile chip row is the only section navigation below md, so it also
+// carries the sections that would overcrowd the desktop bar. The row scrolls
+// horizontally, so extra chips cost nothing at narrow widths.
+const MOBILE_NAV_LINKS = [
+  ...NAV_LINKS,
+  { label: 'Markets', href: '#markets', testId: 'link-markets' },
+  { label: 'Specs', href: '#specs', testId: 'link-specs' },
+];
+
+const SECTION_IDS = MOBILE_NAV_LINKS.map((link) => link.href.slice(1));
 
 /**
  * Scroll-spy: reports the id of the section currently in view, or null when
@@ -167,7 +176,7 @@ export function Navbar() {
         </div>
 
         {/* Sub-md: the desktop links above are hidden, so a slim scrollable
-            chip row stands in. Same NAV_LINKS array, so the two cannot drift.
+            chip row stands in. MOBILE_NAV_LINKS extends the desktop list.
             No open/close state — cheaper than a hamburger and never covers
             the hero. Sections offset with scroll-mt-28 below md to clear
             navbar (64px) + this row (~44px). Scroll-spy marks the chip for
@@ -177,7 +186,7 @@ export function Navbar() {
           className="md:hidden flex items-center gap-2 overflow-x-auto pb-2.5 -mx-4 px-4 no-scrollbar"
           data-testid="nav-mobile-sections"
         >
-          {NAV_LINKS.map((link) => {
+          {MOBILE_NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href.slice(1);
             return (
               <a

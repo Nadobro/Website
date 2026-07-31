@@ -93,3 +93,44 @@ renders a tap-to-play button, and retry `play()` once on the first `pointerdown`
 `keydown` / `touchstart` / `scroll`. Most blocked cases recover silently on that first
 gesture, so the visitor never sees the button. Keep any fallback scrim free of
 `backdrop-blur` — it makes the product demo underneath look out of focus.
+
+## "The video has no sound" is three different bugs; check them in order
+
+Diagnose with `ffprobe` before editing any player code.
+
+1. **No audio stream at all.** An optimised web encode can ship video-only, and
+   nothing in the DOM will tell you: the element plays, `readyState` reaches 4,
+   and `muted` toggles happily against silence. Confirm with
+   `ffprobe -v error -select_streams a -show_entries stream=codec_name -of csv=p=0 f.mp4`
+   — empty output means there is nothing to unmute.
+2. **The audio is there but far too quiet.** Source recordings handed over by a
+   user have measured as low as **-40 LUFS**, roughly 24 dB under the ~-16 LUFS
+   web norm, which is inaudible on laptop speakers. Measure with
+   `ffmpeg -i f.mp4 -af loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json -f null -`.
+3. **Only then** suspect the autoplay policy.
+
+**Gotcha:** `ffmpeg -v error` *suppresses* `volumedetect` and `loudnorm` output,
+because those print at info level. A silent result there means wrong verbosity,
+not silent audio.
+
+**How to add audio without disturbing a tuned visual encode:** mux, do not
+re-encode. Map the video from the shipped file and the audio from the source,
+`-c:v copy` so the picture is byte-identical, and apply the measured `loudnorm`
+values as a second pass on the audio only. WebM will not accept AAC — use
+`libopus` there and `aac` in the MP4. Add `-shortest`, since a source recording
+is usually a few frames longer than the cut that shipped.
+
+## Browsers never autoplay with sound for a first-time visitor
+
+There is no workaround. `autoplay` without `muted` is refused outright, so a
+soundtrack cannot be guaranteed to play on load.
+
+**How to apply:** attempt unmuted playback, catch `NotAllowedError`, and fall
+back to a muted play immediately so the demo still runs. Chrome scores media
+engagement per site and does grant sound to returning visitors, so attempting is
+worthwhile. Pair it with an always-visible sound toggle: a muted video gives no
+hint that a soundtrack exists. Do **not** unmute on the first stray click
+anywhere on the page — that ambushes people who are reading, and it fires on the
+click that was meant for a call-to-action button. Mirror `video.muted` back into
+component state via a `volumechange` listener, or the toggle's label will lie
+whenever anything else changes it.

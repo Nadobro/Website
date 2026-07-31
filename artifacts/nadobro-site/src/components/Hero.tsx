@@ -68,6 +68,15 @@ export function Hero() {
     attempt();
     video.addEventListener('loadeddata', attempt);
 
+    // The button has to describe the element, not our last guess about it.
+    // Skipped until the autoplay probe settles, otherwise the optimistic
+    // unmute and its rollback flicker both labels past the visitor on load.
+    const syncMuted = () => {
+      if (cancelled || !soundDecided) return;
+      setIsMuted(video.muted);
+    };
+    video.addEventListener('volumechange', syncMuted);
+
     // Browsers that refuse programmatic autoplay will almost always allow it once
     // the visitor has interacted with the page at all. Retry on the first gesture
     // so the demo starts on its own instead of waiting for a deliberate tap.
@@ -75,7 +84,16 @@ export function Hero() {
     const onGesture = () => {
       // Resume only. Turning sound on off the back of an unrelated click is how
       // visitors get ambushed by audio, so that stays behind the sound button.
-      if (video.paused) void video.play().catch(() => undefined);
+      if (video.paused) {
+        void video
+          .play()
+          .then(() => {
+            // Without this the tap prompt keeps sitting on top of a video
+            // that has already started playing again.
+            if (!cancelled) setNeedsTap(false);
+          })
+          .catch(() => undefined);
+      }
       gestures.forEach((g) => window.removeEventListener(g, onGesture));
     };
     gestures.forEach((g) =>
@@ -85,6 +103,7 @@ export function Hero() {
     return () => {
       cancelled = true;
       video.removeEventListener('loadeddata', attempt);
+      video.removeEventListener('volumechange', syncMuted);
       gestures.forEach((g) => window.removeEventListener(g, onGesture));
     };
   }, []);

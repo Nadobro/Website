@@ -63,7 +63,7 @@ export function StrategiesSection() {
                   Market Making
                 </h3>
                 <p className="text-base text-muted-foreground leading-relaxed" data-testid="text-strategy-mm-description">
-                  A maker engine built for Nado that quotes continuously on perps to earn the maker rebate and the spread, while keeping track of the inventory it builds up. One strategy with four modes, all sharing the same risk checks, fee model and live dashboards.
+                  A maker engine built for Nado. It quotes both sides of the perp book around the clock while keeping track of the inventory it builds up. One strategy with four modes, all sharing the same risk checks, fee model and live dashboards.
                 </p>
               </div>
             </div>
@@ -162,7 +162,7 @@ export function StrategiesSection() {
 
             <div className="mb-8 p-5 rounded-xl bg-muted/30 border border-border/50">
               <p className="text-sm font-mono text-foreground leading-relaxed" data-testid="text-strategy-dn-economics">
-                NadoBro automatically pairs spot and perpetual positions to reduce directional risk, so your strategy can focus on funding, yield, fees, and incentives rather than predicting the next market move.
+                The direction of the market stops being your problem. Your returns come from funding, yield, fees, and incentives instead of predicting the next move.
               </p>
               <p className="text-sm font-mono text-foreground leading-relaxed mt-3">
                 Set it up once, track it from Telegram, and let NadoBro manage the balance.
@@ -213,6 +213,14 @@ export function StrategiesSection() {
                 <p className="text-base text-muted-foreground leading-relaxed mb-5" data-testid="text-strategy-copy-description">
                   Mirror the trades of any Nado wallet address. Paste an address and NadoBro polls every 30 seconds for new positions, mirroring them with the same TP/SL as the source trader.
                 </p>
+                <div className="mb-5 p-5 rounded-xl bg-muted/30 border border-border/50">
+                  <p className="text-sm font-mono text-foreground leading-relaxed" data-testid="text-strategy-copy-economics">
+                    Find a wallet that trades well and let NadoBro follow it for you, at the size and leverage you choose.
+                  </p>
+                  <p className="text-sm font-mono text-foreground leading-relaxed mt-3">
+                    Pick a wallet once, watch it from Telegram, and let NadoBro handle the mirroring.
+                  </p>
+                </div>
                 <div className="space-y-1.5 text-xs text-muted-foreground font-mono">
                   <p>• Max 5 active mirrors per user</p>
                   <p>• Margin per trade: $5 to $5,000</p>
@@ -261,6 +269,14 @@ export function StrategiesSection() {
                 <p className="text-base text-muted-foreground leading-relaxed mb-5" data-testid="text-strategy-vb-description">
                   An automated maker-volume strategy that rotates a fixed <Ticker>USDT0</Ticker> amount through a single Nado spot product on a buy → wait → sell loop. Every order is posted post_only, so you only ever pay or earn the maker fee.
                 </p>
+                <div className="mb-5 p-5 rounded-xl bg-muted/30 border border-border/50">
+                  <p className="text-sm font-mono text-foreground leading-relaxed" data-testid="text-strategy-vb-economics">
+                    Build maker volume without taking a directional bet. The same balance cycles through buys and sells, so your capital stays put while the volume adds up.
+                  </p>
+                  <p className="text-sm font-mono text-foreground leading-relaxed mt-3">
+                    Set a target once, watch it from Telegram, and it stops on its own when it gets there.
+                  </p>
+                </div>
                 <div className="space-y-1.5 text-xs text-muted-foreground font-mono">
                   <p>• 1× (spot only)</p>
                   <p>• Default hold: 60 seconds</p>

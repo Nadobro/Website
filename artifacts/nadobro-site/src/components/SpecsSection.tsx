@@ -84,7 +84,7 @@ export function SpecsSection() {
           </p>
           <div className="text-center">
             <a
-              href="https://app.nado.xyz"
+              href="https://app.nado.xyz?join=fzposwx"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm text-accent hover:underline"

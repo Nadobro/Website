@@ -118,9 +118,7 @@ export function Footer() {
 
         {/* Bottom row */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mt-12 pt-8 border-t border-border">
-          <p className="text-sm text-muted-foreground" data-testid="text-footer-copyright">
-            © 2026 NadoBro. Self-custody trading interface.
-          </p>
+          <p className="text-sm text-muted-foreground" data-testid="text-footer-copyright">© 2026 NadoBro. Your Trading Bro for Life, built on Nado, powered by InkOnchain</p>
           
           <div className="flex items-center gap-4">
             <a 

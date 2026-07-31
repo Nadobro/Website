@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "k_vsJ-1ftohuy_abb41jW"
+uri = "file://artifacts/nadobro-site/public/media/share-card.jpg"
+type = "image"
+title = "NadoBro link preview card (1200x675)"

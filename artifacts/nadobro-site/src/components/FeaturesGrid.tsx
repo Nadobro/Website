@@ -39,12 +39,12 @@ const features = [
   {
     emoji: '🏆',
     title: 'Points Tracker',
-    description: 'Track your Nado Season 1 points, volume, and cost-per-point efficiency in real time.',
+    description: 'Track your Nado Cost per Point efficiency in real time.',
   },
   {
     emoji: '🔐',
     title: 'Self-Custody',
-    description: 'Linked Signer (1CT) means your keys never leave your device. You stay in control.',
+    description: "Linked Signer via 1-click trading keeps you in control. NadoBro can't deposit or withdraw assets to and from your account.",
   },
 ];
 

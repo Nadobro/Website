@@ -162,7 +162,10 @@ export function StrategiesSection() {
 
             <div className="mb-8 p-5 rounded-xl bg-muted/30 border border-border/50">
               <p className="text-sm font-mono text-foreground leading-relaxed" data-testid="text-strategy-dn-economics">
-                Long spot, short perp, <strong className="text-accent">matched size</strong>. Whichever way BTC moves, one leg gains what the other gives up. What you are left holding is <strong className="text-accent">funding, interest and fees</strong>.
+                NadoBro automatically pairs spot and perpetual positions to reduce directional risk, so your strategy can focus on funding, yield, fees, and incentives rather than predicting the next market move.
+              </p>
+              <p className="text-sm font-mono text-foreground leading-relaxed mt-3">
+                Set it up once, track it from Telegram, and let NadoBro manage the balance.
               </p>
             </div>
 

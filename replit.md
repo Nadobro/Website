@@ -37,6 +37,8 @@ Facts the docs get wrong or ambiguous, resolved by the owner:
 - **Nado Vault ≠ custody.** The Vault is NLP, the Nado Liquidity Provider vault. Self-custody is a separate feature called Linked Signer (1CT). An earlier version of the site conflated the two.
 - **Custody is framed by permissions, not key location.** Say that the user's wallet keys stay theirs and that NadoBro cannot deposit or withdraw assets to and from the account. Do not write "your keys never leave your device" — the 1CT signer is generated on device but held encrypted at rest in NadoBro's store, which `/revoke` clears, so that phrasing contradicts the rest of the section.
 - **Volume Bot is taker-only and spot-only.** The owner switched it off `post_only` maker orders; every order is now sent as a taker, which fills immediately and suits people who want spot volume quickly and in quantity. Any copy describing it as a maker-volume strategy is stale.
+- **NadoBro trades every market Nado lists**, both perps and spot. Confirmed by the owner on 31 July 2026.
+- **NLP is not tradable.** Nado’s assets feed returns it with `market_type: "spot"`, but it is the Nado LP vault token, not a market. The feed carries no tradability flag, so it has to be excluded by name wherever spot products are listed or counted.
 
 Not live — must not appear on the site:
 

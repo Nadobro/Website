@@ -18,7 +18,11 @@ import { Ticker } from './Ticker';
 const ASSETS_ENDPOINT = 'https://gateway.prod.nado.xyz/v2/assets';
 
 // Verified against gateway.prod.nado.xyz/v2/assets on 31 July 2026.
-const FALLBACK_COUNTS = { perps: 72, spot: 14 };
+const FALLBACK_COUNTS = { perps: 72, spot: 13 };
+
+// The assets feed carries no tradability flag, so known non-tradable entries
+// have to be named. NLP is the Nado LP vault token, not a market.
+const NON_TRADABLE_SPOT = new Set(['NLP']);
 
 const assetClasses = [
   {
@@ -43,7 +47,7 @@ const assetClasses = [
   },
 ];
 
-const spotAssets = ['KBTC', 'WETH', 'USDC', 'XAUT0', 'NLP', 'wNVDAx', 'wTSLAx', 'wSPYx', 'wAAPLx'];
+const spotAssets = ['KBTC', 'WETH', 'USDC', 'XAUT0', 'wNVDAx', 'wTSLAx', 'wSPYx', 'wAAPLx'];
 
 type Counts = { perps: number; spot: number };
 
@@ -65,7 +69,7 @@ function useMarketCounts(): Counts {
 
         setCounts({
           perps: data.filter((a) => a?.market_type === 'perp').length,
-          spot: data.filter((a) => a?.market_type === 'spot').length,
+          spot: data.filter((a) => a?.market_type === 'spot' && !NON_TRADABLE_SPOT.has(a?.symbol)).length,
         });
       })
       .catch(() => {
@@ -126,9 +130,9 @@ export function MarketsSection() {
             </strong>{' '}
             and{' '}
             <strong className="text-foreground font-semibold" data-testid="text-markets-spot-count">
-              {spot} spot products
+              {spot} tradable spot products
             </strong>
-            , spanning crypto, tokenized equities, FX and commodities. The symbols below are a selection of what is live right now.
+            , spanning crypto, tokenized equities, FX and commodities. NadoBro trades every one of them. The symbols below are a selection.
           </motion.p>
         </div>
 

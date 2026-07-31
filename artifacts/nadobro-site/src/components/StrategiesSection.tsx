@@ -294,8 +294,13 @@ export function StrategiesSection() {
                   decoding="async"
                   className="w-full rounded-xl border border-border"
                 />
+                {/* TODO: this share card predates the switch to taker-only execution. The
+                    four cents in net fees printed on the image is a maker-era figure and
+                    understates what a taker run costs. The owner is supplying a replacement
+                    card; swap the image before publishing. The caption no longer quotes the
+                    fee, but the number is still visible in the image itself. */}
                 <figcaption className="mt-3 text-xs text-muted-foreground">
-                  $102.37 of spot volume for four cents in fees. PnL is not what this one is for. The volume is.
+                  $102.37 of spot volume from a single KBTC run. PnL is not what this one is for. The volume is.
                 </figcaption>
               </figure>
             </div>

@@ -11,3 +11,4 @@
 - [Overflow metrics miss clipping](overflow-metrics-miss-clipping.md) — `overflow-hidden` keeps scrollWidth equal to the viewport, so a "no horizontal scroll" audit still hides cut-off text; demand a narrow-width screenshot.
 - [Two @types/react copies](duplicate-react-types.md) — Expo pins an older line than the web catalog, so `Ref<T> is not assignable to Ref<T>`; tsconfig `paths` does not fix it and a global override risks the mobile app.
 - [NadoBro declined work](nadobro-declined-work.md) — Bro Chat stays a text tile with no screenshot, plus other turned-down page additions; the owner prefers an honest gap over invented UI.
+- [Playwright e2e on Replit](playwright-on-replit.md) — Nix-store Chromium and version pinning, preview build over dev server, and why smooth scrolling makes scroll walks lie.

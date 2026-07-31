@@ -89,9 +89,13 @@ export function Navbar() {
       data-testid="navbar"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Three tracks with equal 1fr flanks, so the centre column lands on the
-            true midpoint of the bar rather than wherever the logo happens to end. */}
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center h-16 gap-4">
+        {/* At md+ the flanks are equal 1fr tracks, so the centre column lands on
+            the true midpoint of the bar rather than wherever the logo happens to
+            end. Below md the centre column is empty, and an equal-flank split
+            gives the logo less room than the caps wordmark needs, so it collided
+            with the theme toggle. There, let the logo and the actions take their
+            natural width and give the slack to the empty middle instead. */}
+        <div className="grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center h-16 gap-2 md:gap-4">
           <div className="flex items-center">
             <Logo />
           </div>

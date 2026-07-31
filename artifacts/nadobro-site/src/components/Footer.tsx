@@ -46,7 +46,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a 
-                    href="https://app.nado.xyz" 
+                    href="https://app.nado.xyz?join=fzposwx" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"

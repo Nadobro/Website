@@ -38,6 +38,9 @@ Facts the docs get wrong or ambiguous, resolved by the owner:
 - **Custody is framed by permissions, not key location.** Say that the user's wallet keys stay theirs and that NadoBro cannot deposit or withdraw assets to and from the account. Do not write "your keys never leave your device" — the 1CT signer is generated on device but held encrypted at rest in NadoBro's store, which `/revoke` clears, so that phrasing contradicts the rest of the section.
 - **Volume Bot is taker-only and spot-only.** The owner switched it off `post_only` maker orders; every order is now sent as a taker, which fills immediately and suits people who want spot volume quickly and in quantity. Any copy describing it as a maker-volume strategy is stale.
 - **NadoBro trades every market Nado lists**, both perps and spot. Confirmed by the owner on 31 July 2026.
+- **Brand casing.** The name is written **NadoBro** in prose. It is set in caps only in the logo lockup, done with a CSS `uppercase` class so the DOM text stays cased for screen readers and copy-paste.
+- **External handles do not follow the brand casing and must never be "corrected".** Telegram is `t.me/Nadbro_bot` (no `o` after `Nad`), X is `x.com/Nadobro_`, GitHub is `github.com/jayblitz/Nadobro_bot`. The brand sheet prints `t.me/NadoBroBot`, which is wrong. Confirmed by the owner on 31 July 2026.
+- **Links to the DEX carry the owner's join code**: `https://app.nado.xyz?join=fzposwx`. This is a join link, not a paid referral, so it stays consistent with the no-referral-rewards rule below.
 - **NLP is not tradable.** Nado’s assets feed returns it with `market_type: "spot"`, but it is the Nado LP vault token, not a market. The feed carries no tradability flag, so it has to be excluded by name wherever spot products are listed or counted.
 
 Not live — must not appear on the site:
@@ -55,7 +58,7 @@ Not live — must not appear on the site:
 
 - Product facts must be verified against the docs and repo before going on the page. Ask rather than assume.
 - The features list uses the **emojis from the docs** (⌨️ 🤖 📊 📈 🏦 🔄 🏆 🔐). This is a deliberate exception to the usual "no emojis in UI" rule.
-- The brand mark is the supplied **NB monogram** (`src/assets/nadobro-mark.png`, background already removed) paired with "NadoBro" typeset in the site's own display face — not a redrawn or generated logo.
+- The brand mark is the supplied **NB monogram** (`src/assets/nadobro-mark.png`, background already removed) paired with the wordmark typeset in the site's own display face, in caps with wide tracking to match the supplied artwork. Not a redrawn or generated logo.
 - The strategies (market making, delta neutral, copy trading, volume bot) are the differentiator and should always get the most prominent treatment on the page.
 - The owner can supply real product screenshots on request. Ask for them **one at a time** so they don't get mixed up.
 - **No em dashes** anywhere in user-facing copy. Use a period, comma, colon or parentheses instead.

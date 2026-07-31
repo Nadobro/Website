@@ -21,7 +21,13 @@ export function Logo({ className = '', showWordmark = true }: LogoProps) {
       />
 
       {showWordmark && (
-        <span className="font-display text-[1.35rem] font-semibold leading-none tracking-[-0.02em]">
+        // Rendered in caps to match the wordmark in the logo artwork. The text
+        // stays cased so screen readers and copy-paste get "NadoBro" rather
+        // than a word some readers spell out letter by letter.
+        // Caps plus tracking make the wordmark noticeably wider than the cased
+        // version, which overran the navbar's 1fr logo track on small phones.
+        // Step it down below sm so it clears the theme toggle.
+        <span className="font-display text-[1.05rem] sm:text-[1.35rem] font-semibold uppercase leading-none tracking-[0.09em] sm:tracking-[0.13em] whitespace-nowrap">
           NadoBro
         </span>
       )}

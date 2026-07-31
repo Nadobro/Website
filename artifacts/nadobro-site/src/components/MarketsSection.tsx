@@ -103,11 +103,11 @@ export function MarketsSection() {
   const { perps, spot } = useMarketCounts();
 
   return (
-    <section id="markets" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-markets">
+    <section id="markets" className="relative py-16 sm:py-24 md:py-32 px-5 sm:px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-markets">
       <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10 sm:mb-12">
           <motion.h2
-            className="font-display text-4xl md:text-5xl lg:text-6xl mb-4"
+            className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -117,7 +117,7 @@ export function MarketsSection() {
             Trade more than crypto
           </motion.h2>
           <motion.p
-            className="text-lg text-muted-foreground max-w-2xl mx-auto"
+            className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -136,7 +136,7 @@ export function MarketsSection() {
           </motion.p>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-6 mb-6">
+        <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
           {assetClasses.map((assetClass, i) => (
             <motion.div
               key={assetClass.category}
@@ -144,7 +144,7 @@ export function MarketsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
-              className="border border-border rounded-xl p-6 bg-card"
+              className="border border-border rounded-xl p-5 sm:p-6 bg-card"
               data-testid={`card-market-${i}`}
             >
               <h3 className="font-semibold text-base text-accent mb-1" data-testid={`text-market-category-${i}`}>
@@ -165,7 +165,7 @@ export function MarketsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5, delay: 0.32, ease: "easeOut" }}
-          className="border border-border rounded-xl p-6 bg-card"
+          className="border border-border rounded-xl p-5 sm:p-6 bg-card"
           data-testid="card-market-spot"
         >
           <h3 className="font-semibold text-base text-accent mb-1">Spot</h3>

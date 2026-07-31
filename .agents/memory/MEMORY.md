@@ -8,3 +8,4 @@
 - [Nado market data](nado-market-data.md) — the docs page shows a 3-asset schema sample, not the universe; the live gateway endpoint is public and CORS-open.
 - [Wordmark art vs typeface](font-matching-workflow.md) — accent marks inside letters mean it is drawn art and no font will be accepted; cut the raster instead, and re-check the narrowest breakpoint after.
 - [Concurrent edits race](concurrent-edits-race.md) — two edits to one file in one batch can both report failure while one silently applies; use a node heredoc with match assertions.
+- [Overflow metrics miss clipping](overflow-metrics-miss-clipping.md) — `overflow-hidden` keeps scrollWidth equal to the viewport, so a "no horizontal scroll" audit still hides cut-off text; demand a narrow-width screenshot.

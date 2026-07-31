@@ -3,9 +3,9 @@ import { SiGithub, SiX, SiTelegram } from 'react-icons/si';
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-border px-6 py-16" data-testid="footer">
+    <footer className="relative border-t border-border px-5 sm:px-6 py-12 sm:py-16" data-testid="footer">
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between gap-12">
+        <div className="flex flex-col md:flex-row justify-between gap-10 sm:gap-12">
           {/* Brand */}
           <div className="max-w-sm">
             <Logo className="mb-4" />
@@ -18,16 +18,16 @@ export function Footer() {
           </div>
 
           {/* Links */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8">
             <div>
               <h3 className="font-semibold text-sm mb-3" data-testid="text-footer-product-heading">Product</h3>
-              <ul className="space-y-2">
+              <ul className="space-y-1">
                 <li>
                   <a 
                     href="https://t.me/Nadbro_bot" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-block py-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
                     data-testid="link-footer-bot"
                   >
                     Open Bot
@@ -38,7 +38,7 @@ export function Footer() {
                     href="https://nadobro.gitbook.io/docs" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-block py-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
                     data-testid="link-footer-docs"
                   >
                     Docs
@@ -49,7 +49,7 @@ export function Footer() {
                     href="https://app.nado.xyz?join=fzposwx" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-block py-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
                     data-testid="link-footer-nado"
                   >
                     Nado DEX
@@ -60,13 +60,13 @@ export function Footer() {
 
             <div>
               <h3 className="font-semibold text-sm mb-3" data-testid="text-footer-resources-heading">Resources</h3>
-              <ul className="space-y-2">
+              <ul className="space-y-1">
                 <li>
                   <a 
                     href="https://github.com/jayblitz/Nadobro_bot" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-block py-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
                     data-testid="link-footer-github"
                   >
                     GitHub
@@ -77,7 +77,7 @@ export function Footer() {
                     href="https://nadobro.gitbook.io/docs" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-block py-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
                     data-testid="link-footer-guides"
                   >
                     Guides
@@ -88,13 +88,13 @@ export function Footer() {
 
             <div>
               <h3 className="font-semibold text-sm mb-3" data-testid="text-footer-community-heading">Community</h3>
-              <ul className="space-y-2">
+              <ul className="space-y-1">
                 <li>
                   <a 
                     href="https://x.com/Nadobro_" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-block py-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
                     data-testid="link-footer-twitter"
                   >
                     Twitter
@@ -105,7 +105,7 @@ export function Footer() {
                     href="https://t.me/Nadobro1" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-block py-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
                     data-testid="link-footer-telegram"
                   >
                     Telegram
@@ -117,15 +117,15 @@ export function Footer() {
         </div>
 
         {/* Bottom row */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mt-12 pt-8 border-t border-border">
-          <p className="text-sm text-muted-foreground" data-testid="text-footer-copyright">© 2026 NadoBro. Your Trading Bro for Life, built on Nado, powered by InkOnchain</p>
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mt-10 sm:mt-12 pt-8 border-t border-border">
+          <p className="text-xs sm:text-sm text-muted-foreground text-center sm:text-left" data-testid="text-footer-copyright">© 2026 NadoBro. Your Trading Bro for Life, built on Nado, powered by InkOnchain</p>
           
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1">
             <a 
               href="https://github.com/jayblitz/Nadobro_bot" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex p-1.5 text-muted-foreground hover:text-foreground transition-colors"
               aria-label="GitHub"
               data-testid="icon-footer-github"
             >
@@ -135,7 +135,7 @@ export function Footer() {
               href="https://x.com/Nadobro_" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex p-1.5 text-muted-foreground hover:text-foreground transition-colors"
               aria-label="Twitter"
               data-testid="icon-footer-twitter"
             >
@@ -145,7 +145,7 @@ export function Footer() {
               href="https://t.me/Nadbro_bot" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex p-1.5 text-muted-foreground hover:text-foreground transition-colors"
               aria-label="Telegram"
               data-testid="icon-footer-telegram"
             >

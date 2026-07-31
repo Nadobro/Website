@@ -50,18 +50,18 @@ const features = [
 
 export function FeaturesGrid() {
   return (
-    <section id="features" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-features">
+    <section id="features" className="relative py-16 sm:py-24 md:py-32 px-5 sm:px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-features">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl mb-4" data-testid="text-features-headline">
+        <div className="text-center mb-10 sm:mb-16">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4" data-testid="text-features-headline">
             Everything a trader needs
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-features-subheadline">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-features-subheadline">
             From typing out a single trade to running a full market-making desk, all inside Telegram.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {features.map((feature, i) => (
             <motion.div
               key={i}
@@ -69,7 +69,7 @@ export function FeaturesGrid() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.5, delay: i * 0.05, ease: "easeOut" }}
-              className="border border-border rounded-xl p-6 bg-card hover:border-accent/50 transition-colors"
+              className="border border-border rounded-xl p-5 sm:p-6 bg-card hover:border-accent/50 transition-colors"
               data-testid={`card-feature-${i}`}
             >
               {/* Decorative: the title beneath carries the meaning, so keep the

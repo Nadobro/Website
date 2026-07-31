@@ -66,7 +66,7 @@ export function Hero() {
 
   return (
     <section
-      className="relative flex flex-col items-center px-6 pt-36 pb-24 md:pt-44 md:pb-28 overflow-hidden"
+      className="relative flex flex-col items-center px-5 sm:px-6 pt-32 pb-16 sm:pt-36 sm:pb-24 md:pt-44 md:pb-28 overflow-hidden"
       data-testid="section-hero"
     >
       {/* Volumetric glow */}
@@ -75,7 +75,7 @@ export function Hero() {
       <div className="relative z-10 max-w-5xl mx-auto text-center">
         {/* Headline — owner's exact copy */}
         <motion.h1
-          className="font-display text-[2.6rem] sm:text-6xl md:text-7xl lg:text-8xl leading-[0.95] mb-6"
+          className="font-display text-[clamp(2.05rem,10.6vw,2.6rem)] sm:text-6xl md:text-7xl lg:text-8xl leading-[0.95] mb-5 sm:mb-6"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -88,7 +88,7 @@ export function Hero() {
 
         {/* Subheadline */}
         <motion.p
-          className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
+          className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 sm:mb-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
@@ -107,7 +107,7 @@ export function Hero() {
             href="https://t.me/Nadbro_bot"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-foreground text-background text-base font-semibold hover:opacity-90 transition-opacity"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-foreground text-background text-base font-semibold hover:opacity-90 transition-opacity"
             data-testid="button-cta-hero"
           >
             Open Bot
@@ -127,7 +127,7 @@ export function Hero() {
 
       {/* Product video - the centerpiece */}
       <motion.div
-        className="relative z-10 w-full max-w-6xl mx-auto mt-16 md:mt-20"
+        className="relative z-10 w-full max-w-6xl mx-auto mt-10 sm:mt-16 md:mt-20"
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}

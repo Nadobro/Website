@@ -8,21 +8,21 @@ import { Ticker } from './Ticker';
  */
 export function VaultSection() {
   return (
-    <section id="vault" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-vault">
+    <section id="vault" className="relative py-16 sm:py-24 md:py-32 px-5 sm:px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-vault">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="border border-border rounded-2xl p-8 md:p-10 lg:p-12 bg-card"
+          className="border border-border rounded-2xl p-5 sm:p-8 md:p-10 lg:p-12 bg-card"
         >
-          <div className="flex items-start gap-4 mb-6">
-            <div className="shrink-0 w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
+          <div className="flex items-start gap-3 sm:gap-4 mb-5 sm:mb-6">
+            <div className="shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-accent/10 flex items-center justify-center">
               <span className="text-2xl" aria-hidden="true">🏦</span>
             </div>
             <div>
-              <h2 className="font-display text-2xl md:text-3xl mb-2" data-testid="text-vault-title">
+              <h2 className="font-display text-xl sm:text-2xl md:text-3xl mb-2" data-testid="text-vault-title">
                 Nado Vault (NLP): one-tap liquidity
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed" data-testid="text-vault-description">
@@ -31,9 +31,9 @@ export function VaultSection() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6 md:gap-8 mb-6 items-start">
+          <div className="grid md:grid-cols-2 gap-5 sm:gap-6 md:gap-8 mb-6 items-start">
             <div className="space-y-4">
-              <div className="p-5 rounded-xl bg-muted/30 border border-border/50">
+              <div className="p-4 sm:p-5 rounded-xl bg-muted/30 border border-border/50">
                 <h3 className="font-semibold text-sm mb-2 text-foreground">What you see</h3>
                 <ul className="space-y-1.5 text-sm text-muted-foreground">
                   <li>• Your NLP token balance</li>
@@ -44,7 +44,7 @@ export function VaultSection() {
                 </ul>
               </div>
 
-              <div className="p-5 rounded-xl bg-muted/30 border border-border/50">
+              <div className="p-4 sm:p-5 rounded-xl bg-muted/30 border border-border/50">
                 <h3 className="font-semibold text-sm mb-2 text-foreground">What you do</h3>
                 <ul className="space-y-1.5 text-sm text-muted-foreground">
                   <li>• <strong>Deposit</strong> to mint NLP tokens</li>

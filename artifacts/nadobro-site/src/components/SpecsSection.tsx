@@ -18,11 +18,11 @@ const specs = [
 
 export function SpecsSection() {
   return (
-    <section id="specs" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-specs">
+    <section id="specs" className="relative py-16 sm:py-24 md:py-32 px-5 sm:px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-specs">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10 sm:mb-12">
           <motion.h2
-            className="font-display text-4xl md:text-5xl mb-4"
+            className="font-display text-3xl sm:text-4xl md:text-5xl mb-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -32,7 +32,7 @@ export function SpecsSection() {
             Technical specifications
           </motion.h2>
           <motion.p
-            className="text-lg text-muted-foreground max-w-2xl mx-auto"
+            className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -54,7 +54,7 @@ export function SpecsSection() {
           {specs.map((spec, i) => (
             <div
               key={i}
-              className={`flex flex-col sm:flex-row sm:items-center sm:justify-between px-6 py-5 gap-2 sm:gap-4 ${
+              className={`flex flex-col sm:flex-row sm:items-center sm:justify-between px-5 sm:px-6 py-4 sm:py-5 gap-1 sm:gap-4 ${
                 i !== specs.length - 1 ? 'border-b border-border' : ''
               }`}
               data-testid={`row-spec-${i}`}
@@ -62,7 +62,7 @@ export function SpecsSection() {
               <span className="text-sm font-medium text-muted-foreground" data-testid={`text-spec-label-${i}`}>
                 {spec.label}
               </span>
-              <span className="font-mono text-sm font-semibold text-right" data-testid={`text-spec-value-${i}`}>
+              <span className="font-mono text-sm font-semibold sm:text-right" data-testid={`text-spec-value-${i}`}>
                 {spec.value}
               </span>
             </div>

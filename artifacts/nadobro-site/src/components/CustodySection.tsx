@@ -7,11 +7,11 @@ import { motion } from 'framer-motion';
  */
 export function CustodySection() {
   return (
-    <section id="custody" className="relative py-24 md:py-32 px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-custody">
+    <section id="custody" className="relative py-16 sm:py-24 md:py-32 px-5 sm:px-6 border-t border-border scroll-mt-28 md:scroll-mt-16" data-testid="section-custody">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10 sm:mb-12">
           <motion.h2
-            className="font-display text-4xl md:text-5xl lg:text-6xl mb-4"
+            className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -21,7 +21,7 @@ export function CustodySection() {
             Self-custody by design
           </motion.h2>
           <motion.p
-            className="text-lg text-muted-foreground max-w-2xl mx-auto"
+            className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -37,9 +37,9 @@ export function CustodySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="border border-border rounded-2xl p-8 md:p-10 bg-card"
+          className="border border-border rounded-2xl p-5 sm:p-8 md:p-10 bg-card"
         >
-          <div className="grid md:grid-cols-2 gap-8 mb-8">
+          <div className="grid md:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
             <div>
               <h3 className="font-semibold text-base mb-3 flex items-center gap-2">
                 <span className="text-accent text-lg" aria-hidden="true">✓</span>
@@ -67,7 +67,7 @@ export function CustodySection() {
             </div>
           </div>
 
-          <div className="p-5 rounded-xl bg-muted/30 border border-border/50">
+          <div className="p-4 sm:p-5 rounded-xl bg-muted/30 border border-border/50">
             <h3 className="font-semibold text-sm mb-2 text-foreground">Generated on first onboarding</h3>
             <p className="text-sm text-muted-foreground leading-relaxed mb-3">
               A 1CT signer is generated on your device, encrypted at rest, and recognized by Nado as authorized to act on one specific subaccount. It executes trades within the budgets and risk parameters you configure.

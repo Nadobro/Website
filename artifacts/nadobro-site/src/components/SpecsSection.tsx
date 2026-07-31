@@ -11,7 +11,7 @@ const specs = [
   { label: 'Leverage', value: 'Up to 50x on BTC/ETH; per-asset caps elsewhere' },
   { label: 'Settlement', value: 'USDT0' },
   { label: 'Custody', value: 'Self-custody via Linked Signer (1CT)' },
-  { label: 'Fees', value: 'NadoBro builder fee 1 bp' },
+  { label: 'Fees', value: '1 bp' },
   { label: 'Environments', value: 'Testnet and Mainnet' },
   { label: 'Interface', value: 'Telegram native' },
 ];

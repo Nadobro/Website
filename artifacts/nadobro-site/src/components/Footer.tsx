@@ -102,7 +102,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a 
-                    href="https://t.me/Nadbro_bot" 
+                    href="https://t.me/Nadobro1" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"

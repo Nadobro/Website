@@ -26,3 +26,22 @@ gap over invented or approximated UI on a financial product page.
 **How to apply:** when auditing the page and noticing one of these as a
 "missing" item, leave it alone. If something genuinely new appears in the same
 category, ask once rather than building it.
+
+## Repo housekeeping is also declined
+
+A separate category, turned down just as consistently:
+
+- **Trimming large media out of the repo.** A ~160MB screen-recording archive and
+  a ~42MB source video sit in `attached_assets/` with nothing importing them.
+  Proposing to remove or externalise them was declined.
+- **Unifying the two divergent footer Telegram links.** Left as-is deliberately.
+- **Shrinking oversized mobile artwork.**
+
+**Why:** the owner keeps original source captures alongside the project and does
+not want cleanup churn traded against them. The repo size cost is understood and
+accepted.
+
+**How to apply:** do not propose repo-hygiene or asset-cleanup tasks here. If a
+large asset genuinely blocks something concrete (a push actually failing, not a
+quota that might one day be hit), raise that specific blocker instead of the
+cleanup.

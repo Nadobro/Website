@@ -77,7 +77,7 @@ export function SpecsSection() {
           className="mt-8 space-y-3"
         >
           <p className="text-sm text-muted-foreground text-center" data-testid="text-specs-volume">
-            Nado has processed over <strong className="text-foreground">$62B in cumulative volume</strong>.
+            Nado has processed over <strong className="text-foreground">$75B in cumulative volume</strong>.
           </p>
           <p className="text-sm text-muted-foreground text-center" data-testid="text-specs-points">
             Nado Season 1 distributes <strong className="text-foreground">950,000 Nado points weekly</strong> to active users.

@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/*
+ * Neutrals carry a slight cool bias so they sit against the accent rather than
+ * reading as default grey. Both themes are first-class: the OS preference sets
+ * the baseline and an explicit data-theme on <html> overrides it in either
+ * direction.
+ */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --border: #e2e5ea;
+  --text: #14171c;
+  --text-muted: #626b7a;
+  --accent: #2f6df6;
+  --good: #17795e;
+  --warn: #a8630a;
+  --crit: #b3261e;
+  --grid: #eceef2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161a21;
+    --border: #262c36;
+    --text: #e8ebf0;
+    --text-muted: #939cab;
+    --accent: #6d9bff;
+    --good: #4ec9a4;
+    --warn: #e0a94a;
+    --crit: #f2776b;
+    --grid: #1e242d;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --border: #e2e5ea;
+  --text: #14171c;
+  --text-muted: #626b7a;
+  --accent: #2f6df6;
+  --good: #17795e;
+  --warn: #a8630a;
+  --crit: #b3261e;
+  --grid: #eceef2;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1116;
+  --surface: #161a21;
+  --border: #262c36;
+  --text: #e8ebf0;
+  --text-muted: #939cab;
+  --accent: #6d9bff;
+  --good: #4ec9a4;
+  --warn: #e0a94a;
+  --crit: #f2776b;
+  --grid: #1e242d;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Figures line up in columns everywhere in this dashboard. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

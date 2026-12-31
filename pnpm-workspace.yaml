@@ -62,9 +62,9 @@ catalog:
   tailwind-merge: ^3.3.1
   tailwindcss: ^4.1.14
   tsx: ^4.21.0
-  vite: ^7.3.2
+  vite: ^7.3.8
   wouter: ^3.3.5
-  zod: ^3.25.76
+  zod: ^4.6.6
 
 autoInstallPeers: false
 
@@ -74,9 +74,17 @@ onlyBuiltDependencies:
   - msw
   - unrs-resolver
 
+# Metro 0.83 passes a file path to image-size. Every patched image-size (2.0.3 and up) only takes the file's
+# contents, so Metro reads the file first. Remove these two once Metro itself uses image-size 2.
+patchedDependencies:
+  metro@0.83.3: patches/metro@0.83.3.patch
+  metro@0.83.7: patches/metro@0.83.7.patch
+  # Lets query-string call the patched decode-uri-component. Without it every link with a query crashes the mobile app.
+  query-string@7.1.3: patches/query-string@7.1.3.patch
+
 overrides:
-  # replit uses linux-x64 only, we can exclude all other platforms
-  "esbuild>@esbuild/darwin-arm64": "-"
+  # Replit runs linux-x64. darwin-arm64 stays in, so the site can also be built on an Apple Silicon Mac.
+  # Every other platform is left out.
   "esbuild>@esbuild/darwin-x64": "-"
   "esbuild>@esbuild/freebsd-arm64": "-"
   "esbuild>@esbuild/freebsd-x64": "-"
@@ -102,7 +110,6 @@ overrides:
   "esbuild>@esbuild/android-x64": '-'
   "esbuild>@esbuild/openharmony-arm64": '-'
   "lightningcss>lightningcss-android-arm64": "-"
-  "lightningcss>lightningcss-darwin-arm64": "-"
   "lightningcss>lightningcss-darwin-x64": "-"
   "lightningcss>lightningcss-freebsd-x64": "-"
   "lightningcss>lightningcss-linux-arm-gnueabihf": "-"
@@ -112,7 +119,6 @@ overrides:
   "lightningcss>lightningcss-win32-arm64-msvc": "-"
   "lightningcss>lightningcss-win32-x64-msvc": "-"
   "@tailwindcss/oxide>@tailwindcss/oxide-android-arm64": "-"
-  "@tailwindcss/oxide>@tailwindcss/oxide-darwin-arm64": "-"
   "@tailwindcss/oxide>@tailwindcss/oxide-darwin-x64": "-"
   "@tailwindcss/oxide>@tailwindcss/oxide-freebsd-x64": "-"
   "@tailwindcss/oxide>@tailwindcss/oxide-linux-arm-gnueabihf": "-"
@@ -123,7 +129,6 @@ overrides:
   "@tailwindcss/oxide>@tailwindcss/oxide-linux-x64-musl": "-"
   "rollup>@rollup/rollup-android-arm-eabi": "-"
   "rollup>@rollup/rollup-android-arm64": "-"
-  "rollup>@rollup/rollup-darwin-arm64": "-"
   "rollup>@rollup/rollup-darwin-x64": "-"
   "rollup>@rollup/rollup-freebsd-arm64": "-"
   "rollup>@rollup/rollup-freebsd-x64": "-"
@@ -145,7 +150,6 @@ overrides:
   "rollup>@rollup/rollup-win32-ia32-msvc": "-"
   "rollup>@rollup/rollup-win32-x64-gnu": "-"
   "rollup>@rollup/rollup-win32-x64-msvc": "-"
-  "@expo/ngrok-bin>@expo/ngrok-bin-darwin-arm64": "-"
   "@expo/ngrok-bin>@expo/ngrok-bin-darwin-x64": "-"
   "@expo/ngrok-bin>@expo/ngrok-bin-freebsd-ia32": "-"
   "@expo/ngrok-bin>@expo/ngrok-bin-freebsd-x64": "-"
@@ -157,4 +161,44 @@ overrides:
   "@expo/ngrok-bin>@expo/ngrok-bin-win32-x64": "-"
   # drizzle-kit uses esbuild internally on an older version that's vulnerable, this overrides it
   "@esbuild-kit/esm-loader": "npm:tsx@^4.21.0"
-  esbuild: "0.27.3"
+  esbuild: "0.28.1"
+  # Security: patched versions of packages that other packages bring in. Remove a line once
+  # everything above it asks for a patched version by itself (pnpm audit tells you).
+  "@xmldom/xmldom@<0.8.15": "0.8.15"
+  "@xmldom/xmldom@>=0.9.0-0 <0.9.12": "0.9.12"
+  "body-parser@>=2.0.0 <2.4.0": "^2.4.0"
+  "brace-expansion@<1.1.21": "^1.1.21"
+  "brace-expansion@>=2.0.0 <2.1.7": "^2.1.7"
+  "brace-expansion@>=4.0.0 <5.0.10": "^5.0.10"
+  "compression@<1.8.2": "^1.8.2"
+  "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1"
+  "css-what@<8.1.0": "^8.1.0"
+  "decode-uri-component@<0.5.0": "^0.5.0"
+  "domutils@<4.1.0": "^4.1.0"
+  "fast-copy@>=4.0.0 <4.1.0": "^4.1.0"
+  "fast-uri@>=3.0.0 <3.1.9": "^3.1.9"
+  "glob@>=9.0.0 <15.0.14": "^15.0.14"
+  "http-cache-semantics@<4.3.0": "^4.3.0"
+  "image-size@<2.0.3": "^2.0.3"
+  "js-yaml@>=3.0.0 <3.15.2": "^3.15.2"
+  "js-yaml@>=4.0.0 <4.3.2": "^4.3.2"
+  "markdown-it@<14.3.3": "^14.3.3"
+  "minimatch@>=7.4.0 <11.0.8": "^11.0.8"
+  "nanoid@<3.3.18": "^3.3.18"
+  "node-forge@<1.4.4": "^1.4.4"
+  "postcss@<8.5.23": "^8.5.23"
+  "postcss-selector-parser@<6.1.6": "^6.1.6"
+  "proxy-addr@>=1.1.0 <2.0.8": "^2.0.8"
+  "qs@<6.16.0": "^6.16.0"
+  "semver@>=6.0.0 <6.3.2": "^6.3.2"
+  "semver@>=7.0.0 <7.8.6": "^7.8.6"
+  "shell-quote@<1.11.0": "^1.11.0"
+  "source-map-js@>=1.0.0 <1.2.2": "^1.2.2"
+  "tar@<8.1.4": "^8.1.4"
+  "terser@>=5.0.0 <5.51.3": "^5.51.3"
+  "ua-parser-js@>=1.0.0 <1.0.42": "^1.0.42"
+  "undici@<6.29.1": "^6.29.1"
+  "uuid@<11.1.1": "^11.1.1"
+  "ws@>=6.0.0 <6.2.7": "^6.2.7"
+  "ws@>=7.0.0 <7.5.14": "^7.5.14"
+  "ws@>=8.0.0 <8.23.0": "^8.23.0"

@@ -107,9 +107,10 @@ test.describe('the page', () => {
     for (const hash of wanted) {
       if (isMobile) await page.evaluate((h) => { location.hash = h; }, hash);
       else await nav.locator(`a[href="${hash}"]`).click();
+      // a busy computer can hold a smooth scroll still for a moment, so this waits for the place and not for the stillness
+      await expect.poll(() => page.locator(hash).evaluate((el) => Math.abs(el.getBoundingClientRect().top - 64)), hash).toBeLessThan(6);
       await settled(page);
-      const top = await page.locator(hash).evaluate((el) => el.getBoundingClientRect().top);
-      expect(Math.abs(top - 64), hash).toBeLessThan(6);
+      expect(await page.locator(hash).evaluate((el) => Math.abs(el.getBoundingClientRect().top - 64)), hash).toBeLessThan(6);
     }
     await page.getByRole('link', { name: 'Nadobro, top of the page' }).click();
     await settled(page);
@@ -474,4 +475,70 @@ test.describe('haptics', () => {
     await page.waitForTimeout(200);
     expect(await buzzes(page)).toBe(isMobile ? 1 : 0);
   });
+});
+
+test('a row that is slid by hand ticks once for each card that comes to the front', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'only a phone has rows to slide');
+  await page.addInitScript(() => {
+    const list: unknown[] = [];
+    Object.assign(window, { buzzes: list });
+    Object.defineProperty(navigator, 'vibrate', { value: (pattern: unknown) => { list.push(pattern); return true; } });
+  });
+  await page.goto('/');
+  const row = page.locator('.phones');
+  await row.scrollIntoViewIfNeeded();
+  await page.locator('.phones h3').first().tap();
+  const buzzes = () => page.evaluate(() => (window as unknown as { buzzes: unknown[] }).buzzes.length);
+  expect(await buzzes()).toBe(0);
+  for (const i of [1, 2]) {
+    await row.evaluate((el, i) => el.scrollTo({ left: (el.children[i] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft, behavior: 'instant' }), i);
+    await expect.poll(buzzes).toBe(i);
+  }
+});
+
+test('the glass is there, and the light on its edge turns', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const glass = page.locator('.glass');
+  await expect(glass).toHaveCount(3);
+  // a computer bends what is behind the glass, a phone blurs it
+  for (const el of await glass.all()) await expect(el).toHaveCSS('backdrop-filter', isMobile ? /blur/ : /url\("?#lens-/);
+  const light = () => glass.first().evaluate((el) => getComputedStyle(el).getPropertyValue('--light'));
+  const turn = async (n: number) => {
+    if (isMobile) await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), n * 200);
+    else await page.mouse.move(100 + n * 300, 200 + n * 150);
+    await page.waitForTimeout(100);
+    return light();
+  };
+  const first = await turn(1);
+  expect(first).toMatch(/deg$/);
+  expect(await turn(2)).not.toBe(first);
+});
+
+for (const [width, height] of [[844, 390], [667, 375]] as const) {
+  test(`on a phone on its side, ${width} by ${height}, the button is on the first screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.evaluate(() => Promise.all(document.querySelector('.hero')!.getAnimations({ subtree: true }).map((a) => a.finished)));
+    const box = (await page.locator('.hero .ctas .btn').first().boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(height);
+    expect(await cutOff(page)).toEqual([]);
+    expect(await sideways(page)).toBe(0);
+  });
+}
+
+test('on the smallest phone the logo does not touch the theme button', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  const logo = (await page.locator('.logo').boundingBox())!;
+  const theme = (await page.locator('#theme').boundingBox())!;
+  expect(theme.x - logo.x - logo.width).toBeGreaterThanOrEqual(8);
+});
+
+test('the light behind the first and the last screen is there at every size', async ({ page }) => {
+  for (const width of [2560, 1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    // a browser drops a gradient it cannot read, without an error
+    for (const glow of ['.hero .glow', '.end .glow', '.bots__panel', '.vault']) await expect(page.locator(glow), `${glow} at ${width} px`).toHaveCSS('background-image', /radial-gradient/);
+  }
 });

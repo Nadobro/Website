@@ -3,6 +3,8 @@
    blur, tint and light edge from the stylesheet, and nothing here runs. Phones keep that simpler glass too, because
    bending the page while it scrolls doubles the drawing work. */
 
+import { still } from './motion';
+
 const NS = 'http://www.w3.org/2000/svg';
 const bends = 'userAgentData' in navigator && CSS.supports('backdrop-filter', 'blur(1px)') && !matchMedia('(pointer: coarse)').matches;
 let defs: SVGSVGElement | null = null;
@@ -107,21 +109,27 @@ export const startGlass = (root: ParentNode = document) => {
   root.querySelectorAll<HTMLElement>('[data-glass]').forEach(lens);
 };
 
-/** The light on the rim follows the pointer, as it would on a piece of glass on a table. */
+/** The light on the edge: it follows the pointer, and on a phone it travels round the glass as the page is scrolled. */
 export const startLight = () => {
-  if (!matchMedia('(hover: hover)').matches) return;
+  const all = [...document.querySelectorAll<HTMLElement>('.glass')];
+  const turn = (el: HTMLElement, angle: number) => el.style.setProperty('--light', `${Math.round(angle)}deg`);
   let queued = false;
-  addEventListener(
-    'pointermove',
-    (event) => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => {
-        queued = false;
-        const turn = Math.atan2(event.clientY - innerHeight / 2, event.clientX - innerWidth / 2);
-        document.documentElement.style.setProperty('--light', `${Math.round((turn * 180) / Math.PI) + 90}deg`);
+  const soon = (draw: () => void) => {
+    if (queued || still()) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      draw();
+    });
+  };
+  if (matchMedia('(hover: hover)').matches) {
+    addEventListener('pointermove', ({ clientX, clientY }) => soon(() => {
+      // measured first and written after, so the page is laid out once at most
+      const angles = all.map((el) => {
+        const box = el.getBoundingClientRect();
+        return (Math.atan2(clientY - box.top - box.height / 2, clientX - box.left - box.width / 2) * 180) / Math.PI + 90;
       });
-    },
-    { passive: true },
-  );
+      all.forEach((el, i) => turn(el, angles[i]!));
+    }), { passive: true });
+  } else addEventListener('scroll', () => soon(() => all.forEach((el) => turn(el, 320 + scrollY * 0.3))), { passive: true });
 };

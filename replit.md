@@ -26,7 +26,7 @@ Restart a workflow after changing code, packages, or run commands. Only the main
 - `artifacts/nadobro-site/src/main.ts`: the film, the rows of markets, the rolling number, the tabs, the theme and the last words.
 - `artifacts/nadobro-site/src/motion.ts`: one clock for everything that moves by itself, and the pause button that stops it.
 - `artifacts/nadobro-site/src/sim.ts`, `draw.ts`: the six bots on a made-up price, and how they are drawn.
-- `artifacts/nadobro-site/src/glass.ts`, `haptic.ts`: the liquid glass of the button on the film, and the ticks in the hand.
+- `artifacts/nadobro-site/src/glass.ts`, `haptic.ts`: the liquid glass (the button on the film, "See what it does" and the vault figures) and the ticks in the hand.
 - `artifacts/nadobro-site/public/boot.js`: sets the saved theme before the page is drawn.
 
 ## Product facts — source of truth
@@ -60,7 +60,7 @@ Not live — must not appear on the site:
 - Dark is the first theme. The button in the header switches to light, and the choice is kept under `nadobro-theme`, the same name the old site used.
 - Cyan `#00eeff` is too pale to read on white, so words and lines in the light theme use a darker cyan of the same hue (`--cyan-text`).
 - Syne's normal figures are old-style: `USDT0` reads as `USDTo`. The page turns on the full-height ones with `font-variant-numeric: lining-nums`.
-- Liquid glass: Chromium bends the picture behind the glass with an SVG filter made for each element's size. Safari and Firefox cannot do that to a backdrop and get blur, tint and a light edge instead. Phones get the same simpler glass.
+- Liquid glass: Chromium bends the picture behind the glass with an SVG filter made for each element's size. Safari and Firefox cannot do that to a backdrop and get blur, tint and a light edge instead. Phones get the same simpler glass. The light on the edge follows the pointer, and on a phone it turns with the scroll.
 - Haptics: `navigator.vibrate` on Android, a hidden switch on iPhones, nothing on computers. It can be felt only on a real phone.
 - The row of markets is moved by the script, because Safari on the iPhone leaves the far parts of a row that wide empty when CSS moves it. The browser tests run in Chrome and cannot see this. After changing it, look at the page in the iOS Simulator.
 - Two quieter versions of the same page: **reduced motion** and **no JavaScript**. Both show every word and picture.
@@ -80,6 +80,7 @@ Not live — must not appear on the site:
 - In `index.html`, write file paths with a leading slash (`/src/assets/mark.webp`). Vite puts the base path in front.
 - The browser tests run two at a time on purpose. The page draws on every frame, so more browsers side by side starve each other.
 - The wordmark art is 839 px wide at most. Shown wider than about 420 px it turns rough on sharp screens.
+- Chromium drops a radial gradient whose size mixes px and % in `min()`, without an error. Limit the width of the element instead.
 - A new host in a `fetch` also has to go into the Content-Security-Policy in `vite.config.ts`, or it works in development and fails in production.
 
 ## Pointers

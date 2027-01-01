@@ -264,25 +264,18 @@ test('every market in the rows has its own logo and its own name', async ({ page
 });
 
 test.describe('the three screens of the bot', () => {
-  test('show the words and the buttons of the bot, say that the money is not real, and are one picture each', async ({ page }) => {
+  test('are real screenshots, each with its words for those who cannot see it', async ({ page }) => {
     await page.goto('/');
-    const phones = page.locator('.phones .phone');
-    await expect(phones).toHaveCount(3);
     await expect(page.locator('.phones h3')).toHaveText(['Copy Trading', 'Portfolio', 'Alerts']);
-    for (const [i, buttons] of [
-      ['Total: $500', 'Per trade: $100', 'Leverage: 5x', 'Stop loss: $50', 'Take profit: $100', 'Start on Testnet', 'Back'],
-      ['✓ 24h', '7d', '30d', 'All', 'BTC +$18.60', 'SOL −$4.15', 'History', 'Orders', 'Close all positions', 'Refresh', 'Home'],
-      ['Remove', 'Alerts'],
-    ].entries()) {
-      const phone = phones.nth(i);
-      await expect(phone.locator('.tap')).toHaveText(buttons);
-      await expect(phone).toHaveAttribute('role', 'img');
-      await expect(phone).toHaveAttribute('aria-label', /.{60,}/);
-      // every answer of the bot says it is test money
-      for (const answer of await phone.locator('.reply .msg').all()) await expect(answer).toContainText('Testnet');
-      // nothing in a picture can be reached with the keyboard
-      await expect(phone.locator('a, button, input, [tabindex]')).toHaveCount(0);
-      expect(await phone.locator('.tap').evaluateAll((all) => all.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent))).toEqual([]);
+    await expect(page.locator('#features .head p')).toContainText('Testnet');
+    const pictures = page.locator('.phones .phone img');
+    await expect(pictures).toHaveCount(3);
+    for (const [i, name] of ['copy-trading', 'portfolio', 'alerts'].entries()) {
+      const picture = pictures.nth(i);
+      await picture.scrollIntoViewIfNeeded();
+      await expect.poll(() => picture.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(1206);
+      expect(await picture.evaluate((el: HTMLImageElement) => el.currentSrc)).toContain(name);
+      await expect(picture).toHaveAttribute('alt', /Testnet.{40,}/);
     }
   });
 

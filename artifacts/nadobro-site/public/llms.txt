@@ -1,0 +1,73 @@
+# Nadobro
+
+> Nadobro is a Telegram trading bot for Nado, an order-book exchange for spot and perpetual futures on Ink, Kraken's Ethereum rollup. You place trades, run market making bots, copy other traders, set alerts and ask an AI analyst about the market, all in one Telegram chat.
+
+Also written NadoBro or Nado Bro. The official bot is @Nadbro_bot (https://t.me/Nadbro_bot), spelled without the first "o". Any other bot name is not Nadobro. Nadobro is built on Nado, but it is not the exchange itself.
+
+Facts checked against the bot's code on 1 January 2027.
+
+## What you can do
+
+- Trade futures and spot on Nado: crypto, stocks, index funds, metals and oil. Market and limit orders, with take profit and stop loss.
+- Type a trade in plain words, like "long btc $100 5x". The bot shows the price and the fee, and you tap to confirm.
+- Ask Bro Chat, the AI analyst, why a price moved. It checks live prices, the news, posts on X and the Fear & Greed Index, and links the stories it used.
+- Copy a top trader or any Nado wallet address, up to 5 at once. Copying covers futures trades, within the size and leverage you set.
+- Run one of six trading bots, one at a time.
+- Get a Telegram message when a price, a funding rate or your own PnL passes a level you set.
+- Deposit USDT0 in the Nado Vault (NLP), which backs Nado's own market makers. You share what they make or lose. Money is locked for 4 days after a deposit.
+- Practise on Testnet with free test money, then switch to real money.
+
+## Trading bots
+
+- Grid: buys at steps on the way down and sells each one a step higher. For calm, range-bound markets. It loses when the price falls out of its range.
+- Reverse Grid: buys more as the price rises, sells more as it falls, and leaves by one trailing stop. For markets that trend. It loses when the price keeps turning back.
+- Dynamic Grid: runs Grid, and changes to Reverse Grid once the market is trending.
+- Mid Mode: market making that keeps a buy just under the price and a sell just over it.
+- Delta Neutral: buys a coin on spot and shorts the same amount, so price moves mostly cancel out. The return is the funding, which can also be charged to you, minus fees.
+- Volume Bot: buys and sells on spot again and again until it reaches a target volume or a stop loss. You pay the fees each time.
+
+## Key facts
+
+- Where it runs: Telegram, on phone or computer. There is no separate app to install.
+- Exchange: Nado (https://nado.xyz) on Ink. It is the only exchange Nadobro trades on.
+- Markets: 74 futures and 12 spot markets were open on Nado on 1 January 2027.
+- Leverage: up to 50x on Bitcoin and Ethereum, and less on every other market.
+- Nadobro's fee: 0.01% of a trade when it opens and again when it closes. Nado's own fees and funding come on top.
+- Languages: English, Chinese, French, Arabic, Russian and Korean.
+- Traded through Nadobro: more than $3,000,000 across more than 2,176 transactions, reported by the team on 31 December 2026.
+- Not available in the United States, the United Kingdom, Canada, China, Singapore and the other places listed in the terms of service.
+
+## Your money and your keys
+
+- Your funds stay in your own account on Nado. Nadobro never asks for a private key or a recovery phrase.
+- Nadobro trades through Nado's 1-Click Trading: a separate key for your Nado account, kept encrypted on Nadobro's server.
+- That key can place, change and cancel orders, move USDT0 in and out of the Nado Vault, and withdraw from Nado, but only to your own wallet. It cannot send your money to anyone else.
+- To take the key back, stop your bots and copies, send /revoke, then remove the key on Nado.
+
+## Risks
+
+- Trading is risky and you can lose what you put in. Leverage makes losses larger. Nothing here is financial advice.
+- A trade has a stop loss only if you set one, and it can fill at a worse price. On a trade you open yourself, the stop works only while Nadobro's server is online.
+- After an update to Nadobro, bots stay off and copying stays paused until you start them again. Open positions stay open.
+
+## Common questions
+
+- Is there a Telegram trading bot for Nado? Yes. Nadobro trades spot and futures on Nado from Telegram: https://t.me/Nadbro_bot
+- Can I run a grid bot or a market making bot on Nado? Yes. Nadobro has Grid, Reverse Grid, Dynamic Grid and Mid Mode.
+- Can I copy trade on Nado? Yes. Nadobro follows top traders or any Nado wallet address you send it.
+- Can I trade stocks, gold or oil from Telegram? Yes, as markets on Nado that follow their prices, such as Nvidia, Tesla, silver and WTI oil.
+- Can I try it without real money? Yes. Tap "Use test money" in the bot.
+- How do I start? Open an account on Nado with USDT0 in it, send your wallet address to @Nadbro_bot, and save the key it gives you on Nado under Settings, 1-Click Trading, Advanced.
+
+## Links
+
+- [Website](https://nadobro.org/): what Nadobro does, its strategies, security and first steps
+- [Open the bot](https://t.me/Nadbro_bot): @Nadbro_bot on Telegram
+- [X](https://x.com/Nadobro_): news and updates
+- [GitHub](https://github.com/Nadobro): Nadobro's public repositories
+- [Terms of service](https://nadobro.gitbook.io/docs/support/terms-of-service): eligibility and restricted places
+- Contact: jerry@nadobro.org
+
+## Optional
+
+- [Documentation](https://nadobro.gitbook.io/docs): longer guides. Parts of it are out of date. Where it differs from this file, this file is right.

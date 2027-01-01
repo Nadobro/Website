@@ -544,3 +544,30 @@ test('the light behind the first and the last screen is there at every size', as
     for (const glow of ['.hero .glow', '.end .glow', '.bots__panel', '.vault']) await expect(page.locator(glow), `${glow} at ${width} px`).toHaveCSS('background-image', /radial-gradient/);
   }
 });
+
+test('AI assistants and search engines get their own files, and llms.txt says what the page says', async ({ page, request }) => {
+  const get = async (file: string) => {
+    const answer = await request.get(file);
+    expect(answer.ok(), file).toBe(true);
+    // an address that does not exist gets the home page, so a missing file would look fine
+    expect(answer.headers()['content-type'], file).not.toContain('html');
+    return answer.text();
+  };
+  const [llms, robots, sitemap] = [await get('/llms.txt'), await get('/robots.txt'), await get('/sitemap.xml')];
+  expect(robots).toContain('Sitemap: https://nadobro.org/sitemap.xml');
+  expect(robots).not.toMatch(/^Disallow: *\S/m);
+  expect(sitemap).toContain('<loc>https://nadobro.org/</loc>');
+
+  expect(llms).toMatch(/^# Nadobro\n\n> Nadobro is a Telegram trading bot for Nado/);
+  expect([...new Set(llms.match(/https:\/\/t\.me\/\w+/g))]).toEqual([BOT]);
+  expect(llms).not.toMatch(/non-custodial|trade-only|cannot withdraw|never leave your device|bro mode|referral|\u2014/i);
+
+  await page.goto('/');
+  const words = (await page.locator('body').textContent())!.replace(/\s+/g, ' ');
+  for (const fact of ['$3,000,000', '2,176', '0.01%', 'p to 50x on Bitcoin and Ethereum', '4 days', 'English, Chinese, French, Arabic, Russian and Korean', 'only to your own wallet', 'the UK|the United Kingdom', 'Singapore']) {
+    const [here, there = here] = fact.split('|');
+    expect(words, `the page: ${here}`).toContain(here);
+    expect(llms, `llms.txt: ${there}`).toContain(there);
+  }
+  for (const bot of await page.locator('.bots [role="tab"] b, .bots [role="tab"] strong').allTextContents()) expect(llms).toContain(`- ${bot.trim()}:`);
+});

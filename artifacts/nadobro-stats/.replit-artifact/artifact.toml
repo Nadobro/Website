@@ -1,5 +1,5 @@
 kind = "web"
-previewPath = "/"
+previewPath = "/stats/"
 title = "NadoBro Stats"
 version = "1.0.0"
 id = "artifacts/nadobro-stats"
@@ -7,7 +7,7 @@ router = "path"
 
 [[services]]
 name = "web"
-paths = [ "/" ]
+paths = [ "/stats/" ]
 localPort = 24460
 
 [services.development]
@@ -24,4 +24,4 @@ to = "/index.html"
 
 [services.env]
 PORT = "24460"
-BASE_PATH = "/"
+BASE_PATH = "/stats/"

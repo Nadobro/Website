@@ -207,23 +207,9 @@ html:not(.js) .rows ul { flex-wrap: wrap; width: auto; max-width: 1152px; margin
 .phones > li { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
 .phones h3 { margin-top: 26px; font-size: clamp(22px, 2vw, 26px); letter-spacing: -0.02em; }
 .phones p { margin-top: 10px; max-width: 26em; color: var(--soft); }
-/* the phone follows the theme, as Telegram does. Its words and buttons are written by the bot's own code, see STORY.md */
-.phone { --chat: linear-gradient(170deg, #1b3450, #215063); --said: #15202c; --mine: #2f639b; --tap: rgb(10 20 31 / 0.56); --ink: #f4f7fa; --faint: #9fb0c1; display: flex; flex-direction: column; overflow: hidden; border: 7px solid #07090c; border-radius: 34px; background: var(--chat); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -38px rgb(0 20 60 / 0.8); color: var(--ink); font: 400 14.5px/1.42 -apple-system, BlinkMacSystemFont, Roboto, 'Segoe UI', sans-serif; cursor: default; }
-[data-theme='light'] .phone { --chat: linear-gradient(170deg, #d9e6f0, #c2d6e5); --said: #ffffff; --mine: #dcf3cf; --tap: rgb(255 255 255 / 0.72); --ink: #14181d; --faint: #58677a; border-color: #ffffff; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -38px rgb(0 20 60 / 0.5); }
-.phone__top { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: color-mix(in srgb, var(--said) 88%, transparent); }
-.phone__top img { width: 32px; height: 32px; padding: 5px; border-radius: 50%; background: #0c1016; object-fit: contain; }
-.phone__top b { font-weight: 600; font-size: 15.5px; }
-.chat { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 9px; padding: 20px 10px 14px; }
-.msg { padding: 8px 12px 7px; border-radius: 15px; background: var(--said); overflow-wrap: anywhere; }
-.msg b { font-weight: 650; }
-.msg i { float: right; margin: 4px 0 0 12px; font-size: 11.5px; color: var(--faint); }
-.msg--me { align-self: flex-end; max-width: 86%; border-bottom-right-radius: 5px; background: var(--mine); }
-.msg--me i { color: color-mix(in srgb, var(--ink) 90%, var(--mine)); }
-.reply { width: 94%; }
-.taps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; margin-top: 4px; }
-.tap { padding: 7px 4px; border-radius: 8px; background: var(--tap); font-size: 13.5px; font-weight: 500; text-align: center; white-space: nowrap; }
-.tap--success { background: #2a7f45; color: #fff; }
-.tap--danger { background: #c23a44; color: #fff; }
+/* real screenshots, whole and unchanged, see STORY.md */
+.phone { position: relative; overflow: hidden; align-self: start; border: 7px solid #07090c; border-radius: 34px; background: #1a2c3f; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -38px rgb(0 20 60 / 0.8); }
+.phone img { width: 100%; height: auto; }
 
 .risks svg { width: 44px; height: 44px; padding: 11px; border-radius: 12px; color: var(--cyan-text); background: color-mix(in srgb, var(--cyan-text) 11%, transparent); }
 
@@ -411,7 +397,6 @@ h4 { margin: 18px 0 0; font-size: 18px; line-height: 1.25; font-weight: 700; let
 }
 
 /* ---- arriving. Only with the script on, and only for people who have not asked for less motion ---- */
-@keyframes say { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 /* the words can be read almost at once; only the movement takes its time */
 @keyframes up { from { opacity: 0; transform: translateY(34px); } 16% { opacity: 1; } }
@@ -439,7 +424,6 @@ h4 { margin: 18px 0 0; font-size: 18px; line-height: 1.25; font-weight: 700; let
   .js [data-in='steps'].in li { animation: up 0.9s var(--spring) backwards; }
   .js [data-in='steps'].in li:nth-child(2) { animation-delay: 0.12s; }
   .js [data-in='steps'].in li:nth-child(3) { animation-delay: 0.24s; }
-  .js .phones .in .chat > * { animation: say 0.45s var(--spring) calc(0.06s + var(--i, 0) * 0.05s + var(--n) * 0.13s) backwards; }
   .js .risks .in svg path { stroke-dasharray: 1; animation: draw 1.2s var(--out) 0.25s backwards; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 940px) {

@@ -57,6 +57,10 @@ The app's code is the source of truth, not the GitBook docs and not the old site
 - "The signer is generated on your device": it is made on our server.
 - "No browser": connecting needs one, to save the key on Nado.
 
+## For AI assistants and search engines
+
+`public/llms.txt` tells AI assistants what Nadobro is, in plain Markdown. It follows the claims above, and the rules below apply to it too. When a claim changes, change the page and this file, and the date in the file. `public/robots.txt` lets every crawler in and points to `public/sitemap.xml`.
+
 ## Never write
 
 - "Cannot withdraw", "trade-only key", "non-custodial", "your keys never leave your device". They are not true for the key Nadobro uses.

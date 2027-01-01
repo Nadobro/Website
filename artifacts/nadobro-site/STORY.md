@@ -28,7 +28,7 @@ The app's code is the source of truth, not the GitBook docs and not the old site
 | Bro Chat checks live prices, the news, posts on X and the Fear & Greed Index, and links the stories it used | The tools in `llm/knowledge_service.py` |
 | Copy Trading: top traders or any Nado wallet, futures trades, within the size and leverage you set, 5 at once. The total limits the margin, not the loss | `trading/copy_service.py`, `screens/bots.py` |
 | Text-to-Trade shows the price and the fee before the tap | `handlers/intent_parser.py`, `screens/trade.py` |
-| Portfolio, orders, history. A position shows what closing it now means after fees, and can be closed half or whole | `screens/portfolio.py`, `screens/trade.py` (`position`) |
+| Portfolio, orders, history. The red button stops bots and copies first, then closes every futures position | `screens/portfolio.py` (`x:pf:closeall`) |
 | Alerts on a price, a funding rate or PnL, each sent once | `screens/alerts.py` |
 | Use test money, and switch to real money later | `screens/start.py`, `screens/portfolio.py` |
 | Six bots, one at a time | `strategy/strategy_registry.py`, `strategy/bot_runtime.py` |
@@ -69,9 +69,9 @@ The app's code is the source of truth, not the GitBook docs and not the old site
 - `public/media/bro-chat-720.mp4`, `bro-chat-1080.mp4`: the owner's Bro Chat launch film, unchanged, made smaller for the web. The page plays the small one; the sharp one is for a large screen with the sound on. `bro-chat.vtt` has its spoken lines. Read by text recognition once a second and looked through on 1 January 2027: no address, balance or contact, the bot's screens say Testnet, and the QR code opens `t.me/Nadbro_bot`.
 - `src/assets/film.webp`: a still of the film.
 - `src/assets/cards/`: made by the bot and supplied by the owner. Show them whole and unchanged. The mascot appears only on them.
-- `src/assets/screens/`: real screenshots of Telegram on the "Nadobro Video" simulator, on Testnet, 1 January 2027. The owner asked for whole screens: never crop, fade or redraw them. They show the unread count and the Testnet balance. Never show the owner's wallet address (the More page) or another chat.
+- `src/assets/screens/`: real screenshots of Telegram on the "Nadobro Video" simulator, on Testnet, 1 January 2027. The owner asked for whole screens: never crop, fade or redraw them. The one change, also asked for by the owner: the user count under the bot's name is blurred. They show the unread count and the Testnet balance. Never show the owner's wallet address (the More page) or another chat.
   - `copy-trading.webp`: Other bots, Copy trading, Top traders, the first trader. The shortened address is from Nado's public ranking. The copy was not started.
-  - `portfolio.webp`: Portfolio, with no open position.
+  - `portfolio.webp`: Portfolio, with an ETH long the owner opened on Testnet.
   - `alerts.webp`: a BTC alert above 51000, just set.
 - `mark.webp`, `wordmark-dark.webp` (white, for the dark theme), `wordmark-light.webp` (navy, for the light theme): the real logo. Do not redraw or recolour it. The old site's white wordmark had a black box behind it; this one is see-through.
 - `src/assets/markets/`: the logo of each market (owner, 1 January 2027). All are from Nado's own app, <https://app.nado.xyz/markets>, except `doge.png`, which the bot uses. They belong to their owners and only say which market is meant.

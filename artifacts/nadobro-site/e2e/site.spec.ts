@@ -120,11 +120,13 @@ test.describe('the page', () => {
   test('every picture has loaded, says what it shows, and the cards are whole', async ({ page, baseURL }) => {
     await page.goto('/');
     await walk(page);
-    // on a phone the cards are a row to swipe, and each one loads when it is near
-    await page.locator('.runs__row').evaluate(async (row) => {
-      row.scrollIntoView({ block: 'center', behavior: 'instant' });
-      for (let x = 0; x <= row.scrollWidth; x += 150) { row.scrollTo({ left: x, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 60)); }
-    });
+    // on a phone the screenshots and the cards are rows to swipe, and each picture loads when it is near
+    for (const name of ['.phones', '.runs__row']) {
+      await page.locator(name).evaluate(async (row) => {
+        row.scrollIntoView({ block: 'center', behavior: 'instant' });
+        for (let x = 0; x <= row.scrollWidth; x += 150) { row.scrollTo({ left: x, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 60)); }
+      });
+    }
     const images = page.locator('img');
     expect(await images.evaluateAll((all) => all.filter((i) => !i.hasAttribute('alt')).map((i) => (i as HTMLImageElement).src))).toEqual([]);
     await expect.poll(() => images.evaluateAll((all) =>

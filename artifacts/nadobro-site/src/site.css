@@ -312,7 +312,8 @@ h4 { margin: 18px 0 0; font-size: 18px; line-height: 1.25; font-weight: 700; let
 .end h2 .last.lit { color: var(--cyan-text); }
 
 .foot { padding-block: 34px calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 14.5px; color: var(--soft); }
-.foot nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.foot__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-bottom: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--line); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 10px; }
 .foot nav a { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--fg); -webkit-tap-highlight-color: transparent; transition: color 0.2s ease-out, border-color 0.2s ease-out, transform 0.35s var(--spring); }
 .foot nav a:active { transform: scale(0.94); }
 .foot nav svg { width: 21px; height: 21px; }
@@ -327,7 +328,9 @@ h4 { margin: 18px 0 0; font-size: 18px; line-height: 1.25; font-weight: 700; let
   .foot nav a:hover::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
   .foot nav a:first-child:hover::after { transform: none; }
 }
-.foot p { max-width: 76em; font-size: 13.5px; line-height: 1.6; }
+.foot p { max-width: 76em; margin-inline: auto; font-size: 13.5px; line-height: 1.6; text-align: center; text-wrap: balance; }
+.foot .foot__c { margin: 0; font-size: 15px; text-align: left; }
+.foot .foot__risk { margin-bottom: 10px; }
 
 /* ---- large monitors: the page grows with them, and so do the headings ---- */
 @media (min-width: 1800px) {

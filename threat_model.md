@@ -4,7 +4,7 @@
 
 NadoBro is a marketing site and mobile shell for a Telegram-native perpetual-futures trading terminal on the Nado DEX (Ink L2). The project is a pnpm monorepo with three production-facing components:
 
-- **Marketing site** (`artifacts/nadobro-site/`): React + Vite static site, no auth, read-only.
+- **Marketing site** (`artifacts/nadobro-site/`): static HTML and TypeScript built by Vite, no auth. It reads Nado's public list of markets and nothing else from outside. Its film is served from the same place as the page.
 - **Mobile app landing server** (`artifacts/nadobro-mobile/server/serve.js`): Bare Node.js HTTP server that serves Expo Go QR-code landing pages and platform manifests.
 - **API server** (`artifacts/api-server/`): Express 5 + PostgreSQL + Drizzle. Currently only exposes `/api/healthz`. No auth yet.
 
@@ -12,6 +12,7 @@ The project is not yet deployed (no active deployment at scan time).
 
 ## Assets
 
+- **The bot's identity** — the brand is Nadobro but the handle is `@Nadbro_bot`. Visitors must be able to tell the real bot from a copy.
 - **User-facing HTML responses** — the landing page must not be injectable; any XSS erodes trust in a financial product page.
 - **Expo manifests** — iOS/Android platform manifests served by the mobile server; tampering could redirect app updates.
 - **Application secrets** — no secrets found hardcoded; runtime secrets (DB connection string, etc.) expected from environment variables.
@@ -20,9 +21,10 @@ The project is not yet deployed (no active deployment at scan time).
 ## Trust Boundaries
 
 - **Client → Mobile Landing Server**: Unauthenticated HTTP. All headers including `Host` and `X-Forwarded-*` are attacker-controlled unless a validated reverse proxy sits in front.
-- **Client → API Server**: Unauthenticated HTTP. CORS is currently open (`*`). No sensitive data exposed today; boundary will become critical as routes are added.
+- **Client → API Server**: Unauthenticated HTTP. CORS is limited to the origins in `ALLOWED_ORIGINS`; with none set, cross-origin requests are refused. No sensitive data exposed today; boundary will become critical as routes are added.
 - **API Server → PostgreSQL**: Server-side only; Drizzle ORM used for queries (parameterized by default).
-- **Static Site → External CDNs**: The landing page loads `qr-code-styling` from `unpkg.com` without SRI, creating a supply-chain trust boundary.
+- **Mobile landing page → External CDN**: it loads `qr-code-styling` from `unpkg.com`, pinned with an integrity hash. The marketing site loads no outside scripts.
+- **Marketing site → Nado**: every visit reads the market list from `gateway.prod.nado.xyz`. Nado sees the visitor's IP address. Only two counts reach the page, as text.
 - **Public surface**: Both the site and the mobile landing server are fully public. No authenticated or admin routes exist at scan time.
 
 ## Scan Anchors
@@ -31,25 +33,39 @@ The project is not yet deployed (no active deployment at scan time).
 - **API entry point**: `artifacts/api-server/src/app.ts` + `artifacts/api-server/src/routes/`
 - **Template with injection points**: `artifacts/nadobro-mobile/server/templates/landing-page.html`
 - **Dev-only**: `artifacts/mockup-sandbox/` — design canvas, not production-reachable.
-- **Static marketing site** (`artifacts/nadobro-site/`): React SPA built by Vite; no server-side logic; low attack surface.
+- **Static marketing site** (`artifacts/nadobro-site/`): static page built by Vite with a Content-Security-Policy in the production build; no server-side logic; low attack surface. The policy is a meta tag, so it cannot stop other sites from framing the page: the host has to send `frame-ancestors 'none'` and the other response headers.
 
 ## Threat Categories
 
 ### Spoofing / Information Disclosure — Host Header Injection
 
-The mobile landing server reflects `Host` / `X-Forwarded-Host` into JavaScript and HTML attribute contexts without sanitization. An attacker who controls the Host header seen by the server (possible without a validating reverse proxy, or trivially via `X-Forwarded-Host`) can inject arbitrary script into the landing page. This is the highest-risk active finding.
+The mobile landing server puts the host name it was asked for into HTML and JavaScript. It now accepts only well-formed host names, and only those in `ALLOWED_HOSTS` or `REPLIT_DOMAINS` when either is set. With neither set, a caller can still choose which host name is shown.
 
 **Required guarantee**: Host and forwarding headers MUST be validated against an allowlist of known deployment hostnames before being spliced into HTML or JavaScript.
 
+### Spoofing — Lookalike Bots
+
+Someone who searches Telegram for "Nadobro" can land on a copy. A copy can hand over a trading key the attacker holds, or ask for a wallet's private key.
+
+**Required guarantee**: The site MUST show the exact handle `@Nadbro_bot` as readable text, link to nothing else on Telegram, and say that Nadobro never asks for a private key or a recovery phrase.
+
+### Information Disclosure — Published Media
+
+An earlier demo recording in `public/media/` showed part of a real wallet address and its balance. It was removed in December 2026. The raw recording is still in `attached_assets/` and both are in the git history.
+
+The page now opens with the owner's launch film. It was read by text recognition once a second and looked through on 1 January 2027: it shows no address, balance or contact, and the bot's screens in it say Testnet.
+
+**Required guarantee**: Recordings on the site MUST come from the test network and be checked frame by frame for addresses, balances and notifications.
+
 ### Tampering — Supply Chain (CDN)
 
-`landing-page.html` loads `qr-code-styling@1.6.0` from `unpkg.com` without Subresource Integrity. A compromised CDN or malicious package update would silently execute attacker-controlled code on every device that loads the landing page.
+`landing-page.html` loads `qr-code-styling@1.6.0` from `unpkg.com` with an integrity hash, so a changed file is refused by the browser.
 
 **Required guarantee**: All third-party scripts loaded from external CDNs MUST carry `integrity` + `crossorigin="anonymous"` attributes, or be vendored into the build.
 
 ### Elevation of Privilege — CORS
 
-The API server applies an open `cors()` policy (wildcard). As authenticated or data-bearing routes are added, this will allow cross-site requests from any origin to read API responses.
+The API server uses an allowlist, `ALLOWED_ORIGINS`.
 
 **Required guarantee**: CORS origin list MUST be restricted to the specific hostnames of first-party frontends before any authenticated or sensitive endpoint is deployed.
 

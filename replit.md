@@ -1,6 +1,6 @@
-# NadoBro
+# Nadobro
 
-Marketing site (and mobile shell) for **NadoBro** — a Telegram-native trading terminal for perpetual futures on Nado DEX, a CLOB perp venue on Ink L2.
+Marketing site (and mobile shell) for **Nadobro** — a Telegram-native trading terminal for perpetual futures on Nado DEX, a CLOB perp venue on Ink L2.
 
 ## Run & Operate
 
@@ -15,33 +15,38 @@ Restart a workflow after changing code, packages, or run commands. Only the main
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- Site: React + Vite, Tailwind v4, Framer Motion, shadcn/ui
+- Site: one page of plain HTML and TypeScript, built by Vite. No framework and no runtime dependencies.
 - API: Express 5; DB: PostgreSQL + Drizzle; Validation: Zod (`zod/v4`)
 
 ## Where things live
 
-- `artifacts/nadobro-site/` — the marketing site. Sections are one component each in `src/components/`, composed in `src/App.tsx`.
-- `artifacts/nadobro-site/src/index.css` — the single source of truth for theme tokens (light + dark). The Google Fonts `@import` **must** stay the first line of this file.
-- `artifacts/nadobro-site/src/assets/` — imported images (logo). Vite rewrites these URLs for the artifact base path automatically.
-- `artifacts/nadobro-site/public/media/` — the demo video and poster. These are **not** import-rewritten.
+- `artifacts/nadobro-site/index.html`: the page, every word of it, in order. It reads without JavaScript.
+- `artifacts/nadobro-site/STORY.md`: what each section is for, where each picture comes from, and the source of every claim.
+- `artifacts/nadobro-site/src/site.css`: all styles. Every colour is named at the top, once for the dark theme and once for the light one. The two typefaces are self-hosted in `src/fonts/`.
+- `artifacts/nadobro-site/src/main.ts`: the film, the rows of markets, the rolling number, the tabs, the theme and the last words.
+- `artifacts/nadobro-site/src/motion.ts`: one clock for everything that moves by itself, and the pause button that stops it.
+- `artifacts/nadobro-site/src/sim.ts`, `draw.ts`: the six bots on a made-up price, and how they are drawn.
+- `artifacts/nadobro-site/src/glass.ts`, `haptic.ts`: the liquid glass of the button on the film, and the ticks in the hand.
+- `artifacts/nadobro-site/public/boot.js`: sets the saved theme before the page is drawn.
 
 ## Product facts — source of truth
 
-Product claims on the site come from the official docs at <https://nadobro.gitbook.io/docs> (each page is also available as Markdown by appending `.md`, and `llms.txt` is the full index), cross-checked against the project's GitHub at <https://github.com/Nadobro>.
+Product claims on the site come from the app's code, <https://github.com/Nadobro/Nadobro_bot>. The docs at <https://nadobro.gitbook.io/docs> are behind the app (owner, December 2026), so they are not a source. Every claim on the page and the file it comes from is listed in `artifacts/nadobro-site/STORY.md`.
 
-**Do not invent, extrapolate, or round any product fact** — no numbers, fees, limits, capabilities, or product names that aren't in those two sources. This site describes a financial product.
+**Do not invent, extrapolate, or round any product fact** — no numbers, fees, limits, capabilities, or product names that aren't in the code. This site describes a financial product.
 
 Facts the docs get wrong or ambiguous, resolved by the owner:
 
 - **Leverage** — up to 50x on BTC and ETH; every other asset has its own cap (SOL 40x, HYPE 10x). The docs contradict themselves here (Placing Trades says 50x, the FAQ says 40x). Never state a blanket "50x" for all assets.
-- **Nado Vault ≠ custody.** The Vault is NLP, the Nado Liquidity Provider vault. Self-custody is a separate feature called Linked Signer (1CT). An earlier version of the site conflated the two.
-- **Custody is framed by permissions, not key location.** Say that the user's wallet keys stay theirs and that NadoBro cannot deposit or withdraw assets to and from the account. Do not write "your keys never leave your device" — the 1CT signer is generated on device but held encrypted at rest in NadoBro's store, which `/revoke` clears, so that phrasing contradicts the rest of the section.
-- **Volume Bot is taker-only and spot-only.** The owner switched it off `post_only` maker orders; every order is now sent as a taker, which fills immediately and suits people who want spot volume quickly and in quantity. Any copy describing it as a maker-volume strategy is stale.
-- **NadoBro trades every market Nado lists**, both perps and spot. Confirmed by the owner on 31 July 2026.
-- **Brand casing.** The name is written **NadoBro** in prose. It appears in caps only in the logo lockup, and that lockup is artwork rather than text, so the caps come from the image while the accessible name stays `NadoBro`.
+- **Nado Vault ≠ custody.** The Vault is NLP, the Nado Liquidity Provider vault. How Nadobro gets to trade is a separate feature called Linked Signer (1-Click Trading in Nado). An earlier version of the site conflated the two.
+- **Custody.** Say that Nadobro never asks for the wallet's private key or recovery phrase, that it uses a separate key switched on in Nado, and that our server keeps that key encrypted until `/revoke`. Do not write "cannot withdraw", "non-custodial" or "your keys never leave your device": the app's code does not support them.
+- **Volume Bot is taker-only and spot-only.** The owner switched it off `post_only` maker orders; every order is now sent as a taker, which fills immediately and suits people who want spot volume quickly and in quantity. Any copy describing it as a maker-volume strategy is stale. (1 January 2027: the code now has more than one way to place its orders, so the site says nothing about takers.)
+- **Nadobro trades every market Nado lists**, both perps and spot. Confirmed by the owner on 31 July 2026.
+- **Brand casing.** The site writes **Nadobro**, the way the bot writes its own name. Caps appear only in the logo lockup, which is artwork rather than text.
 - **External handles do not follow the brand casing and must never be "corrected".** The Telegram bot is `t.me/Nadbro_bot` (no `o` after `Nad`); the Telegram community group is a different handle, `t.me/Nadobro1`, and the two must never be normalized to each other. X is `x.com/Nadobro_`, GitHub is `github.com/Nadobro`. The brand sheet prints `t.me/NadoBroBot`, which is wrong. Confirmed by the owner on 31 July 2026.
 - **Links to the DEX carry the owner's join code**: `https://app.nado.xyz?join=fzposwx`. This is a join link, not a paid referral, so it stays consistent with the no-referral-rewards rule below.
-- **NLP is not tradable.** Nado’s assets feed returns it with `market_type: "spot"`, but it is the Nado LP vault token, not a market. The feed carries no tradability flag, so it has to be excluded by name wherever spot products are listed or counted.
+- **NLP is not tradable.** Nado’s assets feed returns it with `market_type: "spot"`, but it is the Nado LP vault token, not a market. It has to be excluded by name wherever spot products are listed or counted.
+- **Listed is not open.** Nado also lists markets that are closed, being removed or not open yet. The page counts the ones `query?type=symbols` marks `live`.
 
 Not live — must not appear on the site:
 
@@ -50,15 +55,21 @@ Not live — must not appear on the site:
 
 ## Architecture decisions
 
-- The hero video ships as **both** MP4 (H.264) and WebM (VP9), MP4 first. Safari/iOS only accepts H.264; the Playwright test browser is a Chromium build with no H.264 decoder, so without the WebM the video is permanently unverifiable in automated tests.
-- The video has an explicit `play()` call with a tap-to-play fallback and a one-shot retry on first gesture. Muted autoplay is blocked outright in iOS Low Power Mode; without this the hero silently sits on a poster frame.
-- Theme is light/dark via a class on the root, toggled in `ThemeProvider`. Every section must be legible in both.
+- The colours, the two typefaces (Syne and JetBrains Mono), the pills and the card corners are measured from <https://nadobro.replit.app/>. The layout and rhythm follow <https://koto.trade/> (owner, January 2027). Nothing of koto's words, code or pictures is used.
+- One page, and each fact is said once. A new fact replaces something or goes where its subject already is.
+- Dark is the first theme. The button in the header switches to light, and the choice is kept under `nadobro-theme`, the same name the old site used.
+- Cyan `#00eeff` is too pale to read on white, so words and lines in the light theme use a darker cyan of the same hue (`--cyan-text`).
+- Syne's normal figures are old-style: `USDT0` reads as `USDTo`. The page turns on the full-height ones with `font-variant-numeric: lining-nums`.
+- Liquid glass: Chromium bends the picture behind the glass with an SVG filter made for each element's size. Safari and Firefox cannot do that to a backdrop and get blur, tint and a light edge instead. Phones get the same simpler glass.
+- Haptics: `navigator.vibrate` on Android, a hidden switch on iPhones, nothing on computers. It can be felt only on a real phone.
+- The row of markets is moved by the script, because Safari on the iPhone leaves the far parts of a row that wide empty when CSS moves it. The browser tests run in Chrome and cannot see this. After changing it, look at the page in the iOS Simulator.
+- Two quieter versions of the same page: **reduced motion** and **no JavaScript**. Both show every word and picture.
+- The production build adds a Content-Security-Policy that allows only our own files and Nado's public list of markets.
 
 ## User preferences
 
 - Product facts must be verified against the docs and repo before going on the page. Ask rather than assume.
-- The features list uses the **emojis from the docs** (⌨️ 🤖 📊 📈 🏦 🔄 🏆 🔐). This is a deliberate exception to the usual "no emojis in UI" rule.
-- The brand lockup is the supplied artwork end to end: the **NB monogram** (`src/assets/nadobro-mark.png`) beside the **wordmark** (`src/assets/nadobro-wordmark-light.png` and `-dark.png`). The wordmark is drawn art, not type. Green accent marks sit inside the A, O and R, so no font reproduces it and none should be substituted for it. Two colour variants exist because the artwork is navy while the share cards the bot posts use white; `dark:` classes swap them so the site matches those cards in either theme. Never tint or recolour either raster, and re-cut from the supplied artwork rather than redrawing if a new size is needed.
+- The brand lockup is the supplied artwork end to end: the **NB monogram** (`src/assets/nadobro-mark.png`) beside the **wordmark** (`src/assets/nadobro-wordmark-light.png` and `-dark.png`). The page uses smaller copies of them: `mark.webp`, `wordmark-light.webp` (for the light theme) and `wordmark-dark.webp` (white, for the dark theme). Keep the PNGs, they are the originals. The wordmark is drawn art, not type. Green accent marks sit inside the A, O and R, so no font reproduces it and none should be substituted for it. Two colour variants exist: navy on light backgrounds, white on dark ones. Never tint or recolour either raster, and re-cut from the supplied artwork rather than redrawing if a new size is needed.
 - The strategies (market making, delta neutral, copy trading, volume bot) are the differentiator and should always get the most prominent treatment on the page.
 - The owner can supply real product screenshots on request. Ask for them **one at a time** so they don't get mixed up.
 - **No em dashes** anywhere in user-facing copy. Use a period, comma, colon or parentheses instead.
@@ -66,10 +77,10 @@ Not live — must not appear on the site:
 
 ## Gotchas
 
-- Files in `public/` must be referenced as `` `${import.meta.env.BASE_URL}media/...` ``, and paths in `index.html` must be relative (`favicon.svg`, not `/favicon.svg`). A leading slash escapes the artifact base path and 404s in the preview.
-- Framer Motion: inside a typed `Variants` object, `ease` must be a named string (`'easeOut'`); a cubic-bezier number array fails the typecheck. `AnimatePresence mode="wait"` needs exactly one child.
-- `pnpm exec tsc --noEmit` reports pre-existing React 19 type-duplication errors in `src/components/ui/**` (shadcn). Filter those out: `npx tsc --noEmit 2>&1 | grep -E "^src/" | grep -v "^src/components/ui/"` should be empty.
-- Screenshotting immediately after scrolling catches `whileInView` reveals mid-fade and looks like a contrast bug. Wait ~2.5s and measure computed opacity before believing it.
+- In `index.html`, write file paths with a leading slash (`/src/assets/mark.webp`). Vite puts the base path in front.
+- The browser tests run two at a time on purpose. The page draws on every frame, so more browsers side by side starve each other.
+- The wordmark art is 839 px wide at most. Shown wider than about 420 px it turns rough on sharp screens.
+- A new host in a `fetch` also has to go into the Content-Security-Policy in `vite.config.ts`, or it works in development and fails in production.
 
 ## Pointers
 

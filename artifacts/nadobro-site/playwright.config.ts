@@ -1,16 +1,15 @@
 import { defineConfig } from '@playwright/test';
 
 /**
- * E2E config for the NadoBro landing page.
+ * E2E config for the Nadobro landing page.
  *
  * Two things about this environment are worth knowing before changing it:
  *
  * 1. There is no writable Playwright browser cache here, so `playwright
  *    install` is not an option. Replit ships a matching Chromium in the Nix
  *    store and exposes it as REPLIT_PLAYWRIGHT_CHROMIUM_EXECUTABLE. The
- *    @playwright/test version in package.json is pinned to the release that
- *    Chromium build belongs to; bumping one without the other will fail with a
- *    browser revision mismatch.
+ *    @playwright/test version in package.json stays on the 1.55 line that
+ *    Chromium build belongs to (1.55.1 is the security fix of that line).
  *
  * 2. vite.config.ts throws unless PORT and BASE_PATH are set, so the web
  *    server block has to supply both. Tests run against a production build
@@ -26,6 +25,8 @@ const chromiumPath = process.env.REPLIT_PLAYWRIGHT_CHROMIUM_EXECUTABLE;
 
 export default defineConfig({
   testDir: './e2e',
+  // The page draws on every frame, so many browsers side by side starve each other. Two is the most that helps.
+  workers: 2,
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
@@ -41,7 +42,7 @@ export default defineConfig({
       ...(chromiumPath ? { executablePath: chromiumPath } : {}),
       // The container has no user namespace for the sandbox, and /dev/shm is
       // small enough that Chromium will crash on it without this.
-      args: ['--no-sandbox', '--disable-dev-shm-usage'],
+      args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader'],
     },
   },
 

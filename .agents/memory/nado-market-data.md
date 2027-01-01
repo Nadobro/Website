@@ -13,6 +13,13 @@ an order of magnitude.
 It reflects the request origin in `access-control-allow-origin`, so a static
 marketing page can call it client-side with no proxy.
 
+**Listed is not open.** That array also holds markets nobody can trade.
+`https://gateway.prod.nado.xyz/v1/query?type=symbols` (same access) gives each
+one a `trading_status`; only `live` ones are open. On 1 January 2027: 84
+futures listed and 74 open, 14 spot listed and 12 open (without NLP).
+`reduce_only` means a market is being removed, and `soft_reduce_only` means it
+is closed for a weekend or holiday (docs.nado.xyz, `symbols.md`).
+
 Any GitBook page under `docs.nado.xyz` is also available as raw markdown by
 appending `.md`, and `docs.nado.xyz/llms.txt` is the full page index. The
 gateway base URLs are listed on the API v2 page, not on the endpoint pages.

@@ -1,6 +1,6 @@
 import { BotDrawing, readInk } from './draw';
 import { startGlass, startLight } from './glass';
-import { startHaptics, tick } from './haptic';
+import { startHaptics, tickRow } from './haptic';
 import { along, arrive, move, onWake, startPause, still } from './motion';
 import { markets } from './nado';
 import type { Bot } from './sim';
@@ -256,9 +256,7 @@ if (matchMedia('(hover: hover)').matches) {
     }, { passive: true });
   }
 }
-// a card that settles in the row gives a small tick, as a wheel does
-// (a phone refuses to vibrate before the first touch, and the row also settles once by itself when the page opens)
-for (const row of $$('.runs__row, .phones')) row.addEventListener('scrollsnapchange', () => navigator.userActivation?.hasBeenActive && tick());
+$$('.runs__row, .phones').forEach(tickRow);
 startHaptics();
 startGlass();
 startLight();
